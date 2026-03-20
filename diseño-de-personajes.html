@@ -23,32 +23,75 @@
 
         <nav class="navbar">
             <a href="/index.html" class="active">Inicio</a>
-            <a href="#about">Sobre mi</a>
-            <a href="#services">Experiencias</a>
-            <a href="#portfolio">Proyectos</a>
-            <a href="#contact">Contacto</a>
+            <a href="/index.html #about">Sobre mi</a>
+            <a href="/index.html #services">Experiencias</a>
+            <a href="/index.html #portfolio">Proyectos</a>
+            <a href="/index.html #contact">Contacto</a>
         </nav>
     </header>
 
-    <!--Section design-->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Hola, Soy yo</h3>
-            <h1>Isabella Moreno</h1>
-            <h3>Y soy una <span>Desarrolladora Frontend</span></h3>
-            <p>Soy Ingeniera Multimedia en formación, apasionada por la creación de contenido visual, la animación y el
-                desarrollo de productos interactivos centrados en el usuario.</p>
-            <div class="social-media">
-                <a href="https://github.com/isaingmedia"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.youtube.com/@isatale_07"><i class="fa-brands fa-youtube"></i></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank">
-                    <i class="fa-brands fa-linkedin-in"></i></a>
-            </div>
-            <a href="CV. Isabella Moreno.2026.pdf" class="btn" download="CV. Isabella. 2026.pdf">Descargar CV</a>
-        </div>
+    <!-- Sección de Galería de Imágenes
+         Muestra una galería responsiva de diseños de personajes con tamaños uniformes.
+         Las imágenes se organizan en una cuadrícula que se adapta al tamaño de la pantalla. -->
+    <section class="gallery-section">
+        <h1>Mis Diseños de Personajes</h1>
 
-        <div class="home-img">
-            <img id="profile" src="img/profile Isabella 2.0(2).png" alt="foto de perfil Isabella">
+        <!-- Contenedor de galería con grid responsivo -->
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="/img/Vendaval, Mystara, Duskryn y Éter. Laura Isabella Moreno Herrera.PNG" alt="Vendaval, Mystara, Duskryn y Éter" class="gallery-image">
+                <p class="gallery-description">Vendaval, Mystara, Duskryn y Éter - Conjunto de personajes elementales con estilos visuales únicos y narrativas propias</p>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="/img/Personaje principal. Ehan Farrow. Videojuego Ecos del desierto. Laura Isabella Moreno H.PNG" alt="Ehan Farrow" class="gallery-image">
+                <p class="gallery-description">Ehan Farrow - Protagonista del videojuego interactivo "Ecos del desierto" con diseño orientado a la aventura</p>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="/img/Primer diseño de Personaje. Azrael. Laura Isabella Moreno Herrera.PNG" alt="Azrael" class="gallery-image">
+                <p class="gallery-description">Azrael - Primer concepto y bocetación del personaje con exploración de características visuales</p>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="/img/Hoja de personaje Azrael. Laura Isabella Moreno Herrera.PNG" alt="Hoja de personaje Azrael" class="gallery-image">
+                <p class="gallery-description">Hoja de Personaje Azrael - Documentación completa con múltiples vistas, expresiones y detalles técnicos</p>
+            </div>
         </div>
     </section>
+
+    <!-- Modal de Lightbox para mostrar imágenes ampliadas -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <!-- Fondo oscuro del modal -->
+        <div class="lightbox-background"></div>
+        
+        <!-- Contenedor del modal -->
+        <div class="lightbox-container">
+            <!-- Botón para cerrar el modal -->
+            <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+            
+            <!-- Imagen ampliada -->
+            <img id="lightbox-image" src="" alt="" class="lightbox-image">
+            
+            <!-- Botón anterior -->
+            <button class="lightbox-nav lightbox-prev" aria-label="Imagen anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <!-- Botón siguiente -->
+            <button class="lightbox-nav lightbox-next" aria-label="Imagen siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Información de la imagen -->
+            <div class="lightbox-info">
+                <p id="lightbox-title" class="lightbox-title"></p>
+                <p id="lightbox-counter" class="lightbox-counter"></p>
+            </div>
+        </div>
+    </div>
+
+    <!--Script-->
+    <script src="/script.js"></script>
+
+</body>
