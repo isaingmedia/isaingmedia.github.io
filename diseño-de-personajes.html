@@ -17,16 +17,49 @@
 <body>
     <!--Diseño del header-->
     <header class="header">
-        <a href="#" class="logo">Portafolio</a>
+        <a href="/index.html" class="logo">Portafolio</a>
 
         <span class="material-symbols-outlined" id="menu-icon"><i class="fa-solid fa-bars"></i></span>
 
         <nav class="navbar">
-            <a href="/index.html" class="active">Inicio</a>
-            <a href="/index.html #about">Sobre mi</a>
-            <a href="/index.html #services">Experiencias</a>
-            <a href="/index.html #portfolio">Proyectos</a>
-            <a href="/index.html #contact">Contacto</a>
+            <ul>
+                <li><a href="/index.html#home">Inicio</a></li>
+                <li><a href="/sobre-mi.html">Sobre mi</a></li>
+                <li><a href="/index.html#experience">Experiencias</a></li>
+                
+                <!-- Submenu para Proyectos -->
+                <li class="navbar-dropdown">
+                    <a href="/index.html#services" class="dropdown-toggle">Proyectos <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/index.html#services" class="dropdown-item">Mis Proyectos</a></li>
+                        <li><a href="/diseño-de-personajes.html" class="dropdown-item">Diseño de Personajes</a></li>
+                        <li><a href="/desarrollo-web.html" class="dropdown-item">Desarrollo Web</a></li>
+                        <li><a href="/animacion-digital.html" class="dropdown-item">Animación Digital</a></li>
+                    </ul>
+                </li>
+
+                <!-- Buscador rápido con sugerencias para navegar por áreas del portafolio -->
+                <li class="navbar-search">
+                    <form class="search-form" id="portfolio-search-form" role="search" aria-label="Buscador de portafolio">
+                        <input
+                            type="search"
+                            id="portfolio-search-input"
+                            class="search-input"
+                            placeholder="Buscar proyecto o área..."
+                            list="portfolio-search-suggestions"
+                            autocomplete="on"
+                            aria-label="Buscar en el portafolio"
+                        >
+                        <!-- Lista nativa de autocompletado generada desde JavaScript -->
+                        <datalist id="portfolio-search-suggestions"></datalist>
+                        <button type="submit" class="search-btn" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </li>
+                
+                <li><a href="/index.html#contact">Contacto</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -36,26 +69,64 @@
     <section class="gallery-section">
         <h1>Mis Diseños de Personajes</h1>
 
+        <h2>Ilustración digital</h2>
+        <p class="gallery-subtitle">Personajes del mundo Ecos del Desierto</p>
+
         <!-- Contenedor de galería con grid responsivo -->
         <div class="gallery-container">
             <div class="gallery-item">
                 <img src="/img/Vendaval, Mystara, Duskryn y Éter. Laura Isabella Moreno Herrera.PNG" alt="Vendaval, Mystara, Duskryn y Éter" class="gallery-image">
                 <p class="gallery-description">Vendaval, Mystara, Duskryn y Éter - Conjunto de personajes elementales con estilos visuales únicos y narrativas propias</p>
             </div>
-            
+
             <div class="gallery-item">
                 <img src="/img/Personaje principal. Ehan Farrow. Videojuego Ecos del desierto. Laura Isabella Moreno H.PNG" alt="Ehan Farrow" class="gallery-image">
                 <p class="gallery-description">Ehan Farrow - Protagonista del videojuego interactivo "Ecos del desierto" con diseño orientado a la aventura</p>
             </div>
-            
+
             <div class="gallery-item">
                 <img src="/img/Primer diseño de Personaje. Azrael. Laura Isabella Moreno Herrera.PNG" alt="Azrael" class="gallery-image">
                 <p class="gallery-description">Azrael - Primer concepto y bocetación del personaje con exploración de características visuales</p>
             </div>
-            
+
             <div class="gallery-item">
                 <img src="/img/Hoja de personaje Azrael. Laura Isabella Moreno Herrera.PNG" alt="Hoja de personaje Azrael" class="gallery-image">
                 <p class="gallery-description">Hoja de Personaje Azrael - Documentación completa con múltiples vistas, expresiones y detalles técnicos</p>
+            </div>
+        </div>
+
+        <h2>Pixelarts</h2>
+        <p class="gallery-subtitle">Sprites en formato GIF y PNG</p>
+
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="/img/Iddle Mizu Sprite 64.gif" alt="Iddle Mizu Sprite 64" class="gallery-image">
+                <p class="gallery-description">Iddle Mizu Sprite 64 - Sprite animado de personaje en pixel art</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Leafbre Pixelart.gif" alt="Leafbre Pixelart" class="gallery-image">
+                <p class="gallery-description">Leafbre Pixelart - Animación pixelada con estilo natural y dinámico</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Christmas cat Snowy.gif" alt="Christmas cat Snowy" class="gallery-image">
+                <p class="gallery-description">Christmas cat Snowy - Sprite temático navideño en formato GIF</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Christmas Toby Fox.gif" alt="Christmas Toby Fox" class="gallery-image">
+                <p class="gallery-description">Christmas Toby Fox - Animación de personaje pixelart con temática navideña</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Mizu cat Christmas Gif. Isabella Moreno.gif" alt="Mizu cat Christmas" class="gallery-image">
+                <p class="gallery-description">Mizu cat Christmas - Sprite animado de personaje felino en pixel art</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Neomichi.png" alt="Neomichi" class="gallery-image">
+                <p class="gallery-description">Neomichi - Personaje pixelart en formato PNG</p>
             </div>
         </div>
     </section>
@@ -90,6 +161,68 @@
             </div>
         </div>
     </div>
+
+    <!--footer design-->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Sección sobre Isabella -->
+            <div class="footer-section">
+                <h3>Sobre Isabella Moreno</h3>
+                <p>Soy una profesional creativa multidisciplinaria apasionada por crear experiencias digitales innovadoras. Especializada en desarrollo web, diseño de personajes, animación digital y producción audiovisual.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/isaingmedia" target="_blank" title="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.youtube.com/@isatale_07" target="_blank" title="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank" title="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" title="Pixilart" data-tooltip="Pixilart">
+                        <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="/index.html#home">Inicio</a></li>
+                    <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                    <li><a href="/index.html#experience">Mi Experiencia</a></li>
+                    <li><a href="/index.html#services">Mis Experiencias</a></li>
+                    <li><a href="/index.html#portfolio">Proyectos</a></li>
+                    <li><a href="/index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Servicios -->
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="/diseño-de-personajes.html">Diseño de Personajes</a></li>
+                    <li><a href="/desarrollo-web.html">Desarrollo Web</a></li>
+                    <li><a href="/animacion-digital.html">Animación Digital</a></li>
+                    <li><a href="/index.html#portfolio">Últimos Proyectos</a></li>
+                </ul>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:isaingmedia@gmail.com">isaingmedia@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+573024328179">3024328179</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabella Moreno. Todos los derechos reservados. | Desarrollado con pasión y creatividad</p>
+            <div class="footer-iconTop">
+                <a href="#top" title="Volver al inicio"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+
+    </footer>
 
     <!--Script-->
     <script src="/script.js"></script>

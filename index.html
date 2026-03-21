@@ -23,28 +23,63 @@
         <span class="material-symbols-outlined" id="menu-icon"><i class="fa-solid fa-bars"></i></span>
 
         <nav class="navbar">
-            <a href="#home" class="active">Inicio</a>
-            <a href="#about">Sobre mi</a>
-            <a href="#services">Experiencias</a>
-            <a href="#portfolio">Proyectos</a>
-            <a href="#contact">Contacto</a>
+            <ul>
+                <li><a href="#home" class="active">Inicio</a></li>
+                <li><a href="/sobre-mi.html">Sobre mi</a></li>
+                <li><a href="#experience">Experiencias</a></li>
+                
+                <!-- Submenu para Proyectos -->
+                <li class="navbar-dropdown">
+                    <a href="#services" class="dropdown-toggle">Proyectos <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#services" class="dropdown-item">Mis Proyectos</a></li>
+                        <li><a href="/diseño-de-personajes.html" class="dropdown-item">Diseño de Personajes</a></li>
+                        <li><a href="/desarrollo-web.html" class="dropdown-item">Desarrollo Web</a></li>
+                        <li><a href="/animacion-digital.html" class="dropdown-item">Animación Digital</a></li>
+                    </ul>
+                </li>
+
+                <!-- Buscador rápido con sugerencias para navegar por áreas del portafolio -->
+                <li class="navbar-search">
+                    <form class="search-form" id="portfolio-search-form" role="search" aria-label="Buscador de portafolio">
+                        <input
+                            type="search"
+                            id="portfolio-search-input"
+                            class="search-input"
+                            placeholder="Buscar proyecto o área..."
+                            list="portfolio-search-suggestions"
+                            autocomplete="on"
+                            aria-label="Buscar en el portafolio"
+                        >
+                        <!-- Lista nativa de autocompletado generada desde JavaScript -->
+                        <datalist id="portfolio-search-suggestions"></datalist>
+                        <button type="submit" class="search-btn" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </li>
+                
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
         </nav>
     </header>
 
     <!--Section design-->
     <section class="home" id="home">
         <div class="home-content">
-            <h3>Hola, Soy yo</h3>
+            <h3>Hola, Soy</h3>
             <h1>Isabella Moreno</h1>
-            <h3>Y soy una <span>Desarrolladora Frontend</span></h3>
-            <p>Soy Ingeniera Multimedia en formación, apasionada por la creación de contenido visual, la animación y el
-                desarrollo de productos interactivos centrados en el usuario.</p>
+            <h3>Y soy una <span id="profession-rotator" class="profession" data-professions="Desarrolladora Frontend|Animadora Digital|Diseñadora de Personajes|Ingeniera Multimedia">Desarrolladora Frontend</span></h3>
+            <p>Soy una profesional creativa multidisciplinaria apasionada por crear experiencias digitales innovadoras. Desarrollo soluciones web interactivas, produzco animaciones cautivadoras, diseño personajes únicos y crio experiencias multimedia que conectan tecnología con arte. Mi objetivo es transformar ideas en realidades digitales que inspiren y deleiten.</p>
             <div class="social-media">
-                <a href="https://github.com/isaingmedia"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.youtube.com/@isatale_07"><i class="fa-brands fa-youtube"></i></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank">
+                <a href="https://github.com/isaingmedia" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.youtube.com/@isatale_07" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank" data-tooltip="LinkedIn">
                     <i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" data-tooltip="Pixilart">
+                    <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                </a>
             </div>
             <a href="CV. Isabella Moreno.2026.pdf" class="btn" download="CV. Isabella. 2026.pdf">Descargar CV</a>
         </div>
@@ -54,10 +89,108 @@
         </div>
     </section>
 
+    <!--skills carousel section-->
+    <section class="skills-carousel">
+        <div class="skills-container">
+            <div class="skills-track">
+                <!-- HTML -->
+                <div class="skill-item">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+                <div class="skill-item">
+                    <span>HTML5</span>
+                </div>
+                
+                <!-- CSS -->
+                <div class="skill-item">
+                    <i class="fa-brands fa-css3-alt"></i>
+                </div>
+                <div class="skill-item">
+                    <span>CSS3</span>
+                </div>
+                
+                <!-- JavaScript -->
+                <div class="skill-item">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+                <div class="skill-item">
+                    <span>JavaScript</span>
+                </div>
+                
+                <!-- Digital Animation -->
+                <div class="skill-item">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Digital Animation</span>
+                </div>
+                
+                <!-- Character Design -->
+                <div class="skill-item">
+                    <i class="fa-solid fa-pencil"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Character Design</span>
+                </div>
+                
+                <!-- Content Creator -->
+                <div class="skill-item">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Content Creator</span>
+                </div>
+
+                <!-- Repetir para animación continua -->
+                <div class="skill-item">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+                <div class="skill-item">
+                    <span>HTML5</span>
+                </div>
+                
+                <div class="skill-item">
+                    <i class="fa-brands fa-css3-alt"></i>
+                </div>
+                <div class="skill-item">
+                    <span>CSS3</span>
+                </div>
+                
+                <div class="skill-item">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+                <div class="skill-item">
+                    <span>JavaScript</span>
+                </div>
+                
+                <div class="skill-item">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Digital Animation</span>
+                </div>
+                
+                <div class="skill-item">
+                    <i class="fa-solid fa-pencil"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Character Design</span>
+                </div>
+                
+                <div class="skill-item">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div class="skill-item">
+                    <span>Content Creator</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!--about section design-->
     <section class="about" id="about">
         <div class="about-img">
-            <img src="/img/Isa studying.PNG" alt="">
+            <img src="/img/Isa studying.PNG" alt="Isa estudiando dibujo>">
         </div>
 
         <div class="about-content">
@@ -73,7 +206,7 @@
 
             <p>También diseño personajes para proyectos audiovisuales y multimedia, combinando narrativa visual y
                 estilo gráfico para aportar identidad y valor a experiencias digitales.</p>
-            <a href="#" class="btn">Leer más</a>
+            <a href="/sobre-mi.html" class="btn">Leer más</a>
         </div>
     </section>
 
@@ -89,13 +222,12 @@
                         <span class="start-date">Enero 2024</span> - <span class="end-date">Marzo 2024</span>
                     </div>
                     <div class="timeline-info">
-                        <h3>Desarrollo Web Responsivo</h3>
-                        <p>Curso intensivo enfocado en HTML5, CSS3 y JavaScript moderno. Aprendí a crear sitios web
-                            adaptativos, diseño mobile-first y optimización del rendimiento.</p>
+                        <h3>Entrenamiento Avanzado para Digital Innovators</h3>
+                        <p>Programa integral de capacitación en transformación digital, diseño innovador y desarrollo de soluciones tecnológicas. Aprendí metodologías ágiles, prototipado rápido y estrategias para emprendimiento digital.</p>
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/certificate1.png" alt="Certificado Desarrollo Web Responsivo">
+                    <img src="/img/Certificado Entrenamiento Avanzado para digital innovators. Laura Isabella Moreno Herrera.png" alt="Certificado Desarrollo Web Responsivo">
                 </div>
             </div>
 
@@ -107,13 +239,12 @@
                         <span class="start-date">Abril 2024</span> - <span class="end-date">Junio 2024</span>
                     </div>
                     <div class="timeline-info">
-                        <h3>JavaScript Avanzado y Frameworks</h3>
-                        <p>Profundización en JavaScript ES6+, programación orientada a objetos, y introducción a
-                            frameworks como React. Desarrollé proyectos interactivos complejos.</p>
+                        <h3>Ilustración de Personajes en Medios Digitales</h3>
+                        <p>Curso especializado en diseño, conceptualización e ilustración de personajes para proyectos audiovisuales y digitales. Aprendí técnicas de character design, anatomía digital y desarrollo visual de narrativas a través de personajes originales.</p>
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/certificate2.png" alt="Certificado JavaScript Avanzado">
+                    <img src="/img/Certificado de Aprobación. Ilustración de Personajes en Medios Digitales.jpg" alt="Certificado JavaScript Avanzado">
                 </div>
             </div>
 
@@ -125,14 +256,12 @@
                         <span class="start-date">Julio 2024</span> - <span class="end-date">Septiembre 2024</span>
                     </div>
                     <div class="timeline-info">
-                        <h3>Diseño UX/UI Profesional</h3>
-                        <p>Curso especializado en experiencia de usuario, principios de accesibilidad, diseño
-                            centrado en el usuario y herramientas como Figma para prototipado y diseño de
-                            interfaces.</p>
+                        <h3>Introducción a la Escritura Audiovisual</h3>
+                        <p>Formación en narrativa audiovisual, guionismo para medios digitales y producción de contenido multimedia. Aprendí técnicas de storytelling visual, estructura de guiones y dirección de proyectos audiovisuales.</p>
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/certificate3.png" alt="Certificado Diseño UX/UI">
+                    <img src="/img/Certificado de Aprobación. Introducción a la Escritura Audiovisual.jpg" alt="Certificado Diseño UX/UI">
                 </div>
             </div>
 
@@ -144,13 +273,12 @@
                         <span class="start-date">Octubre 2024</span> - <span class="end-date">Diciembre 2024</span>
                     </div>
                     <div class="timeline-info">
-                        <h3>Backend con Node.js y Bases de Datos</h3>
-                        <p>Aprendizaje del desarrollo backend con Node.js, Express.js, y manejo de bases de datos
-                            SQL y NoSQL. Implementé RESTful APIs y sistemas de autenticación.</p>
+                        <h3>Manejo de Adobe Illustrator</h3>
+                        <p>Capacitación avanzada en Adobe Illustrator para diseño vectorial, creación de gráficos e ilustraciones profesionales. Domino herramientas de diseño gráfico, vectorización, composición visual y optimización de archivos para múltiples formatos.</p>
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/certificate4.png" alt="Certificado Backend Node.js">
+                    <img src="/img/Certificado de Aprobación. Manejo de Adobe Illustrato.jpg" alt="Certificado Backend Node.js">
                 </div>
             </div>
 
@@ -162,14 +290,12 @@
                         <span class="start-date">Enero 2025</span> - <span class="end-date">Marzo 2025</span>
                     </div>
                     <div class="timeline-info">
-                        <h3>Ingeniería Multimedia Avanzada</h3>
-                        <p>Especialización en animación digital, composición multimedia, producción audiovisual y
-                            diseño de personajes avanzado. Integración de todas las disciplinas en proyectos
-                            completos.</p>
+                        <h3>Marketing Estratégico: Claves para Competir con Éxito</h3>
+                        <p>Curso de estrategia empresarial y marketing digital en la era de la transformación digital. Aprendí posicionamiento de marca, estrategias de crecimiento, análisis de mercado y técnicas de competitividad en entornos digitales dinámicos.</p>
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/certificate5.png" alt="Certificado Ingeniería Multimedia">
+                    <img src="/img/Coursera Certificado. Marketing Estratégico. Claves para competir con éxito. Laura Isabella Moreno Herrera.jpg" alt="Certificado Ingeniería Multimedia">
                 </div>
             </div>
         </div>
@@ -177,7 +303,7 @@
 
 
     <section class="services" id="services">
-        <h2 class="heading">Mis <span>Experiencias</span></h2>
+        <h2 class="heading">Mis <span>Proyectos</span></h2>
 
         <!--services section design-->
 
@@ -208,13 +334,13 @@
             </div>
 
             <div class="services-box">
-                <i class="fa-solid fa-chart-simple"></i>
+                <i class="fa-solid fa-palette"></i>
                 <h3>Animación Digital</h3>
                 <p>Desarrollo animaciones mediante procesos de diseño, rigging y composición, integrando movimiento,
                     narrativa visual y estilo gráfico para crear contenidos dinámicos en entornos multimedia.</p>
                 <p>Conoce mis proyectos de animación y piezas audiovisuales en mi <span><a href="#"
                             class="span">portafolio</a></span></p>
-                <a href="#" class="btn">Leer más</a>
+                <a href="/animacion-digital.html" class="btn">Leer más</a>
             </div>
         </div>
 
@@ -228,64 +354,58 @@
         <div class="portfolio-container">
 
             <div class="portfolio-box">
-                <img src="/img/Recuerdos de la Naturaleza. Prototipo de Vidoejuego interactivo.png" alt="">
+                <img src="/img/Recuerdos de la Naturaleza. Prototipo de Vidoejuego interactivo.png" alt="Prototipo Videojuego Educativo">
                 <div class="portfolio-layer">
                     <h4>Prototipo Videojuego Educativo</h4>
-                    <p>Videojuego interactivo dirigido a adultos mayores, enfocado en la conciencia ambiental mediante
-                        puzles y aventuras, donde los usuarios aprenden a cuidar la naturaleza mientras exploran
-                        regiones de Colombia junto a un personaje guía.</p>
-                    <a href="https://www.figma.com/proto/aMwnDWMrQA7XblYWZRm59p/Prototipo-Videojuego-Recuerdos-de-la-Naturaleza?node-id=7-18&t=6HZPiPoI8KUcDUjo-1&scaling=scale-down&page-id=0%3A1&starting-point-node-id=7%3A18&content-scaling=fixed"
-                        target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    <a href="Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" class="btn"
-                        download="Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" target="_blank"><i
-                            class="fa-regular fa-file-pdf"></i></a>
+                    <p>Videojuego interactivo dirigido a adultos mayores, enfocado en la conciencia ambiental mediante puzles y aventuras.</p>
+                    <div class="portfolio-links">
+                        <a href="https://www.figma.com/proto/aMwnDWMrQA7XblYWZRm59p/Prototipo-Videojuego-Recuerdos-de-la-Naturaleza?node-id=7-18&t=6HZPiPoI8KUcDUjo-1&scaling=scale-down&page-id=0%3A1&starting-point-node-id=7%3A18&content-scaling=fixed" target="_blank" title="Ver prototipo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" class="btn" download="Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" target="_blank" title="Descargar PDF"><i class="fa-regular fa-file-pdf"></i></a>
+                    </div>
                 </div>
             </div>
 
             <div class="portfolio-box">
-                <img src="/img/Mizuneko Catsumi Store. Web Page.png" alt="">
+                <img src="/img/Mizuneko Catsumi Store. Web Page.png" alt="Mizuneko Store">
                 <div class="portfolio-layer">
                     <h4>Mizuneko Store</h4>
-                    <p>Es una tienda virtual con temática de gatos, enfocada en ofrecer productos inspirados en la
-                        cultura felina, creando una experiencia visual atractiva para una comunidad de clientes amantes
-                        de los gatos.</p>
-                    <a href="https://mizunekocat.github.io/Mizuneko-Store/" target="_blank"><i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <p>Tienda virtual con temática de gatos, ofreciendo productos inspirados en la cultura felina.</p>
+                    <div class="portfolio-links">
+                        <a href="https://mizunekocat.github.io/Mizuneko-Store/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
             </div>
 
             <div class="portfolio-box">
-                <img src="/img/Artistation. Web Page.png" alt="">
+                <img src="/img/Artistation. Web Page.png" alt="Artistation">
                 <div class="portfolio-layer">
-                    <h4>Diseño web</h4>
-                    <p>Artistation. Una página web desarrollada en Wix, enfocada en guiar a artistas principiantes en el
-                        aprendizaje de las bases del dibujo mediante tutoriales claros, prácticos y accesibles para
-                        iniciar en el mundo artístico.</p>
-                    <a href="https://natacionconisa.wixsite.com/artistation"><i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <h4>Artistation</h4>
+                    <p>Plataforma web para artistas principiantes con tutoriales de dibujo claros y prácticos.</p>
+                    <div class="portfolio-links">
+                        <a href="https://natacionconisa.wixsite.com/artistation" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
             </div>
 
             <div class="portfolio-box">
-                <img src="/img/Historia de Colombia. Web page.png" alt="">
+                <img src="/img/Historia de Colombia. Web page.png" alt="Historia de Colombia">
                 <div class="portfolio-layer">
-                    <h4>Diseño web</h4>
-                    <p>Aplicación web educativa dirigida a estudiantes de 5° de primaria, diseñada para enseñar la
-                        historia de Colombia de forma interactiva, didáctica y visualmente atractiva.</p>
-                    <a
-                        href="https://isabella-mh.github.io/Pagina-Web-Educativa.-Historia-de-Colombia-5to-Primaria.-Isabella-Moreno.github.io/"><i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <h4>Historia de Colombia</h4>
+                    <p>Aplicación web educativa para 5° de primaria con enseñanza interactiva de historia colombiana.</p>
+                    <div class="portfolio-links">
+                        <a href="https://isabella-mh.github.io/Pagina-Web-Educativa.-Historia-de-Colombia-5to-Primaria.-Isabella-Moreno.github.io/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
             </div>
 
             <div class="portfolio-box">
-                <img src="/img/Amigo secreto. Web page.png" alt="">
+                <img src="/img/Amigo secreto. Web page.png" alt="Amigo Secreto">
                 <div class="portfolio-layer">
                     <h4>Amigo Secreto</h4>
-                    <p>Aplicación web interactiva que permite realizar sorteos de amigo secreto de manera sencilla,
-                        automatizada y amigable para el usuario.</p>
-                    <a href="ttps://isabella-mh.github.io/Challenge-Amigo-Secreto-Isabella-Moreno-JS.github.io/"><i
-                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <p>Aplicación web interactiva para realizar sorteos de amigo secreto de manera automatizada.</p>
+                    <div class="portfolio-links">
+                        <a href="https://isabella-mh.github.io/Challenge-Amigo-Secreto-Isabella-Moreno-JS.github.io/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -296,28 +416,104 @@
     <section class="contact" id="contact">
         <h2 class="heading"><span>Contáctame</span></h2>
 
-        <form action="#">
-            <div class="input-box">
-                <input type="text" placeholder="Nombre completo">
-                <input type="email" placeholder="Correo Electrónico">
+        <div class="contact-content">
+            <p class="contact-text">
+                ¡Me encantaría mantenerme en contacto contigo! Puedes encontrarme y comunicarte conmigo a través de mis redes sociales. 
+                No dudes en conectar conmigo para hablar sobre proyectos, colaboraciones o simplemente para saludar.
+            </p>
+
+            <div class="social-media">
+                <a href="https://github.com/isaingmedia" title="GitHub" data-tooltip="GitHub" target="_blank">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.youtube.com/@isatale_07" title="YouTube" data-tooltip="YouTube" target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com" title="Instagram" data-tooltip="Instagram" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" title="LinkedIn" data-tooltip="LinkedIn" target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.pixilart.com/catsumi-pixel" title="Pixilart" data-tooltip="Pixilart" target="_blank">
+                    <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                </a>
             </div>
-            <div class="input-box">
-                <input type="number" placeholder="Numero de teléfono">
-                <input type="text" placeholder="Asunto de Correo">
-            </div>
-            <textarea name="" id="" cols="30" rows="10" placeholder="Su Mensaje"></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
+
+            <p class="contact-footer">
+                Sigue mi trabajo en mis redes sociales y estate atento a mis nuevos proyectos y actualizaciones.
+            </p>
+        </div>
+
+        <img
+            id="neomichi-toggle"
+            class="contact-neomichi-toggle"
+            src="/img/Neomichi1.png"
+            data-src-one="/img/Neomichi1.png"
+            data-src-two="/img/Neomichi2.png"
+            alt="Neomichi"
+            title="Haz click para cambiar imagen"
+        >
     </section>
 
     <!--footer design-->
     <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy 2026 by Isabella Moreno | Todos los derechos reservados</p>
+        <div class="footer-content">
+            <!-- Sección sobre Isabella -->
+            <div class="footer-section">
+                <h3>Sobre Isabella Moreno</h3>
+                <p>Soy una profesional creativa multidisciplinaria apasionada por crear experiencias digitales innovadoras. Especializada en desarrollo web, diseño de personajes, animación digital y producción audiovisual.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/isaingmedia" target="_blank" title="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.youtube.com/@isatale_07" target="_blank" title="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank" title="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" title="Pixilart" data-tooltip="Pixilart">
+                        <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                    <li><a href="#experience">Mi Experiencia</a></li>
+                    <li><a href="#services">Mis Experiencias</a></li>
+                    <li><a href="#portfolio">Proyectos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Servicios -->
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="/diseño-de-personajes.html">Diseño de Personajes</a></li>
+                    <li><a href="/desarrollo-web.html">Desarrollo Web</a></li>
+                    <li><a href="/animacion-digital.html">Animación Digital</a></li>
+                    <li><a href="#portfolio">Últimos Proyectos</a></li>
+                </ul>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:isaingmedia@gmail.com">isaingmedia@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+573024328179">3024328179</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="footer-iconTop">
-            <a href="#home"><i class="fa-solid fa-arrow-up"></i></a>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabella Moreno. Todos los derechos reservados. | Desarrollado con pasión y creatividad</p>
+            <div class="footer-iconTop">
+                <a href="#home" title="Volver al inicio"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
         </div>
 
     </footer>

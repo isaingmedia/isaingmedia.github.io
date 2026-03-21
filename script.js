@@ -1,15 +1,205 @@
+/*==================== Profession Rotator ====================*/
+const professionRotator = document.querySelector('#profession-rotator');
+if (professionRotator) {
+    const professions = professionRotator.getAttribute('data-professions').split('|');
+    let currentProfession = 0;
+
+    setInterval(() => {
+        currentProfession = (currentProfession + 1) % professions.length;
+        professionRotator.style.animation = 'none';
+        setTimeout(() => {
+            professionRotator.textContent = professions[currentProfession];
+            professionRotator.style.animation = '';
+        }, 10);
+    }, 2500);
+}
+
 /*==================== toggle icon navbar ====================*/
 let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
+let menuIconI = menuIcon ? menuIcon.querySelector('i') : null;
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle('fa-x');
-    navbar.classList.toggle('active');
+if (menuIcon && menuIconI && navbar) {
+    menuIcon.onclick = () => {
+        // Alternar entre fa-bars y fa-x
+        menuIconI.classList.toggle('fa-bars');
+        menuIconI.classList.toggle('fa-x');
+        navbar.classList.toggle('active');
+    };
+}
+
+/* ========== DROPDOWN MENU FUNCTIONALITY ==========
+   Maneja el dropdown en desktop (hover) y mobile (clic)
+========================================== */
+
+const dropdownToggle = document.querySelector('.dropdown-toggle');
+const navbarDropdown = document.querySelector('.navbar-dropdown');
+const dropdownMenu = document.querySelector('.dropdown-menu');
+
+// Manejar clic en el dropdown toggle (para mobile)
+if (dropdownToggle) {
+    dropdownToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        navbarDropdown.classList.toggle('active');
+    });
+}
+
+// Cerrar dropdown al hacer clic en un elemento del menú
+const dropdownItems = document.querySelectorAll('.dropdown-item');
+dropdownItems.forEach(item => {
+    item.addEventListener('click', () => {
+        navbarDropdown.classList.remove('active');
+    });
+});
+
+// Cerrar dropdown al hacer clic fuera
+document.addEventListener('click', (e) => {
+    if (navbarDropdown && !e.target.closest('.navbar-dropdown')) {
+        navbarDropdown.classList.remove('active');
+    }
+});
+
+/*==================== Portfolio Search ====================*/
+const searchForm = document.querySelector('#portfolio-search-form');
+const searchInput = document.querySelector('#portfolio-search-input');
+const searchSuggestions = document.querySelector('#portfolio-search-suggestions');
+
+// Normaliza el texto para comparar búsquedas sin importar mayúsculas o tildes.
+const normalizeText = (text) => {
+    return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
 };
+
+// Relaciona grupos de palabras clave con su sección o página correspondiente.
+const searchRoutes = [
+    {
+        keys: ['sobre mi', 'sobre mí', 'about', 'isabella moreno', 'laura isabella moreno'],
+        target: '/sobre-mi.html'
+    },
+    {
+        keys: ['portfolio', 'portafolio', 'proyectos', 'project', 'projects'],
+        target: '#portfolio'
+    },
+    {
+        keys: [
+            'diseno de personajes',
+            'diseno personajes',
+            'personajes',
+            'diseno',
+            'dibujo',
+            'characterm',
+            'character design',
+            'character',
+            'ilustracion',
+            'illustration',
+            'concept art'
+        ],
+        target: '/diseño-de-personajes.html'
+    },
+    {
+        keys: ['desarrollo web', 'web', 'frontend', 'front end', 'html', 'css', 'javascript', 'js'],
+        target: '/desarrollo-web.html'
+    },
+    {
+        keys: ['animacion', 'animation', 'animacion digital', 'motion', '2d animation'],
+        target: '/animacion-digital.html'
+    }
+];
+
+// Términos frecuentes usados para poblar el autocompletado inicial.
+const commonSearchTerms = [
+    'portfolio',
+    'portafolio',
+    'proyectos',
+    'diseño de personajes',
+    'diseño',
+    'dibujo',
+    'character design',
+    'character',
+    'desarrollo web',
+    'web',
+    'frontend',
+    'html',
+    'css',
+    'javascript',
+    'animación',
+    'animation',
+    'animación digital'
+];
+
+// Carga en el datalist las sugerencias comunes y sus variantes.
+const loadSearchSuggestions = () => {
+    if (!searchSuggestions) return;
+
+    const routeTerms = searchRoutes.flatMap(route => route.keys);
+    const normalizedUniqueTerms = new Set();
+
+    [...commonSearchTerms, ...routeTerms].forEach(term => {
+        normalizedUniqueTerms.add(normalizeText(term));
+    });
+
+    searchSuggestions.innerHTML = '';
+
+    Array.from(normalizedUniqueTerms)
+        .filter(term => term.length > 1)
+        .sort((a, b) => a.localeCompare(b, 'es'))
+        .forEach(term => {
+            const option = document.createElement('option');
+            option.value = term;
+            searchSuggestions.appendChild(option);
+        });
+};
+
+// Busca la mejor coincidencia entre el texto ingresado y las rutas configuradas.
+const findSearchTarget = (query) => {
+    for (const route of searchRoutes) {
+        for (const key of route.keys) {
+            if (query.includes(key) || key.includes(query)) {
+                return route.target;
+            }
+        }
+    }
+    return null;
+};
+
+if (searchForm && searchInput) {
+    loadSearchSuggestions();
+
+    // Al enviar la búsqueda, redirige a la sección interna o a la página temática.
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const query = normalizeText(searchInput.value);
+        if (!query) return;
+
+        const target = findSearchTarget(query);
+
+        if (!target) {
+            alert('No encontré resultados para esa búsqueda. Prueba con: portfolio, diseño, dibujo, desarrollo web o animación.');
+            return;
+        }
+
+        if (target.startsWith('#')) {
+            const section = document.querySelector(target);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.location.hash = target;
+            }
+        } else {
+            window.location.href = target;
+        }
+
+        searchInput.value = '';
+    });
+}
 
 /*===============Scroll sections active Link===============*/
 let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
+let navLinks = document.querySelectorAll('header nav a:not(.dropdown-item)');
 
 window.onscroll = () => {
     sections.forEach(sec => {
@@ -21,7 +211,10 @@ window.onscroll = () => {
         if (top >= offset && top < offset + height) {
             navLinks.forEach(links => {
                 links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                const activeLink = document.querySelector('header nav a[href*=' + id + ']');
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
             });
         };
     });
@@ -31,8 +224,14 @@ window.onscroll = () => {
     header.classList.toggle('sticky', window.scrollY > 100);
 
     /*remove toggle icon and navbar when click navbar link (scroll)*/
-    menuIcon.classList.remove('fa-x');
-    navbar.classList.remove('active');
+    if (menuIconI) {
+        menuIconI.classList.remove('fa-x');
+        menuIconI.classList.add('fa-bars');
+    }
+
+    if (navbar) {
+        navbar.classList.remove('active');
+    }
 };
 
 /* ========== FUNCIONALIDAD DE LIGHTBOX PARA LA GALERÍA ==========
@@ -107,14 +306,16 @@ const showNextImage = () => {
 };
 
 // Event listeners para los botones
-lightboxPrev.addEventListener('click', showPrevImage);
-lightboxNext.addEventListener('click', showNextImage);
-lightboxClose.addEventListener('click', closeLightbox);
-lightboxBackground.addEventListener('click', closeLightbox);
+if (lightboxPrev && lightboxNext && lightboxClose && lightboxBackground) {
+    lightboxPrev.addEventListener('click', showPrevImage);
+    lightboxNext.addEventListener('click', showNextImage);
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxBackground.addEventListener('click', closeLightbox);
+}
 
 // Navegación con el teclado
 document.addEventListener('keydown', (e) => {
-    if (!lightboxModal.classList.contains('active')) return;
+    if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
     
     if (e.key === 'ArrowLeft') showPrevImage();
     if (e.key === 'ArrowRight') showNextImage();
@@ -122,6 +323,153 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Inicializar lightbox cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', initLightbox);
+document.addEventListener('DOMContentLoaded', () => {
+    if (lightboxModal && lightboxImage && lightboxTitle && lightboxCounter) {
+        initLightbox();
+    }
+
+    // Alterna la imagen de Neomichi al hacer clic en la sección de contacto.
+    const neomichiToggle = document.getElementById('neomichi-toggle');
+    if (neomichiToggle) {
+        const srcOne = neomichiToggle.dataset.srcOne || '/img/Neomichi1.png';
+        const srcTwo = neomichiToggle.dataset.srcTwo || '/img/Neomichi2.png';
+        neomichiToggle.dataset.state = 'one';
+
+        neomichiToggle.addEventListener('click', () => {
+            const isFirstImage = neomichiToggle.dataset.state === 'one';
+            neomichiToggle.src = isFirstImage ? srcTwo : srcOne;
+            neomichiToggle.dataset.state = isFirstImage ? 'two' : 'one';
+        });
+    }
+
+    /* ========== FUNCIONALIDAD INTERACTIVA DEL PORTFOLIO ==========
+       Permite mostrar/ocultar descripción al hacer clic en las tarjetas
+       - Clic abre la descripción
+       - Clic nuevamente cierra la descripción
+       - Solo una tarjeta activa a la vez
+    ========================================== */
+    
+    const portfolioBoxes = document.querySelectorAll('.portfolio-box');
+    
+    portfolioBoxes.forEach(box => {
+        box.addEventListener('click', (e) => {
+            // Evitar que enlaces dentro de portfolio-layer abran en la misma pestaña
+            if (e.target.closest('a')) return;
+            
+            // Cerrar otros boxes
+            portfolioBoxes.forEach(otherBox => {
+                if (otherBox !== box) {
+                    otherBox.classList.remove('active');
+                }
+            });
+            
+            // Toggle del box actual
+            box.classList.toggle('active');
+        });
+    });
+    
+    // Cerrar portfolio al hacer clic fuera
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.portfolio-box')) {
+            portfolioBoxes.forEach(box => {
+                box.classList.remove('active');
+            });
+        }
+    });
+
+    /* ========== VISOR GRANDE PARA ANIMACION DIGITAL ==========
+       Abre cada video en pantalla grande con navegación lateral.
+    ========================================== */
+    const animationModal = document.getElementById('animation-modal');
+    const animationModalVideo = document.getElementById('animation-modal-video');
+    const animationModalTitle = document.getElementById('animation-modal-title');
+    const animationModalDescription = document.getElementById('animation-modal-description');
+    const animationModalPrev = document.querySelector('.animation-modal-prev');
+    const animationModalNext = document.querySelector('.animation-modal-next');
+    const animationModalClose = document.querySelector('.animation-modal-close');
+    const animationModalBackdrop = document.querySelector('.animation-modal-backdrop');
+    const animationCards = Array.from(document.querySelectorAll('.film-card'));
+
+    if (
+        animationModal &&
+        animationModalVideo &&
+        animationModalTitle &&
+        animationModalDescription &&
+        animationModalPrev &&
+        animationModalNext &&
+        animationModalClose &&
+        animationModalBackdrop &&
+        animationCards.length
+    ) {
+        let activeAnimationIndex = 0;
+
+        const openAnimationModal = (index, autoplay = false) => {
+            const safeIndex = (index + animationCards.length) % animationCards.length;
+            activeAnimationIndex = safeIndex;
+
+            const card = animationCards[safeIndex];
+            const video = card.querySelector('video');
+            if (!video) return;
+
+            animationModalVideo.src = video.currentSrc || video.getAttribute('src') || '';
+            animationModalTitle.textContent = card.dataset.title || 'Animación Digital';
+            animationModalDescription.textContent = card.dataset.description || '';
+
+            animationModal.classList.add('active');
+            animationModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            animationModalVideo.currentTime = 0;
+            if (autoplay) {
+                animationModalVideo.play().catch(() => {});
+            }
+        };
+
+        const closeAnimationModal = () => {
+            animationModalVideo.pause();
+            animationModalVideo.removeAttribute('src');
+            animationModalVideo.load();
+            animationModal.classList.remove('active');
+            animationModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = 'auto';
+        };
+
+        const showNextAnimation = () => {
+            openAnimationModal(activeAnimationIndex + 1, true);
+        };
+
+        const showPrevAnimation = () => {
+            openAnimationModal(activeAnimationIndex - 1, true);
+        };
+
+        animationCards.forEach((card, index) => {
+            const cardVideo = card.querySelector('video');
+            if (!cardVideo) return;
+
+            cardVideo.addEventListener('click', (e) => {
+                e.preventDefault();
+                openAnimationModal(index, false);
+            });
+
+            cardVideo.addEventListener('play', () => {
+                cardVideo.pause();
+                openAnimationModal(index, true);
+            });
+        });
+
+        animationModalNext.addEventListener('click', showNextAnimation);
+        animationModalPrev.addEventListener('click', showPrevAnimation);
+        animationModalClose.addEventListener('click', closeAnimationModal);
+        animationModalBackdrop.addEventListener('click', closeAnimationModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (!animationModal.classList.contains('active')) return;
+
+            if (e.key === 'ArrowRight') showNextAnimation();
+            if (e.key === 'ArrowLeft') showPrevAnimation();
+            if (e.key === 'Escape') closeAnimationModal();
+        });
+    }
+});
 
 

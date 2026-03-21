@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrollo Web | Isabella Moreno</title>
+
+    <!--Iconos de menu-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!--Asignar CSS-->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+    <!--Diseño del header-->
+    <header class="header">
+        <a href="/" class="logo">Portafolio</a>
+
+        <span class="material-symbols-outlined" id="menu-icon"><i class="fa-solid fa-bars"></i></span>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="/#home">Inicio</a></li>
+                <li><a href="/sobre-mi.html">Sobre mi</a></li>
+                <li><a href="/index.html#experience">Experiencias</a></li>
+                
+                <!-- Submenu para Proyectos -->
+                <li class="navbar-dropdown">
+                    <a href="/index.html#services" class="dropdown-toggle">Proyectos <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/index.html#services" class="dropdown-item">Mis Proyectos</a></li>
+                        <li><a href="/diseño-de-personajes.html" class="dropdown-item">Diseño de Personajes</a></li>
+                        <li><a href="/desarrollo-web.html" class="dropdown-item">Desarrollo Web</a></li>
+                        <li><a href="/animacion-digital.html" class="dropdown-item">Animación Digital</a></li>
+                    </ul>
+                </li>
+
+                <!-- Buscador rápido con sugerencias para navegar por áreas del portafolio -->
+                <li class="navbar-search">
+                    <form class="search-form" id="portfolio-search-form" role="search" aria-label="Buscador de portafolio">
+                        <input
+                            type="search"
+                            id="portfolio-search-input"
+                            class="search-input"
+                            placeholder="Buscar proyecto o área..."
+                            list="portfolio-search-suggestions"
+                            autocomplete="on"
+                            aria-label="Buscar en el portafolio"
+                        >
+                        <datalist id="portfolio-search-suggestions"></datalist>
+                        <button type="submit" class="search-btn" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </li>
+                
+                <li><a href="/#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="heading">Mis <span>Proyectos Web</span></h2>
+
+        <div class="portfolio-container">
+
+            <div class="portfolio-box">
+                <img src="/img/Recuerdos de la Naturaleza. Prototipo de Vidoejuego interactivo.png" alt="Prototipo Videojuego Educativo">
+                <div class="portfolio-layer">
+                    <h4>Prototipo Videojuego Educativo</h4>
+                    <p>Videojuego interactivo dirigido a adultos mayores, enfocado en la conciencia ambiental mediante puzles y aventuras.</p>
+                    <div class="portfolio-links">
+                        <a href="https://www.figma.com/proto/aMwnDWMrQA7XblYWZRm59p/Prototipo-Videojuego-Recuerdos-de-la-Naturaleza?node-id=7-18&t=6HZPiPoI8KUcDUjo-1&scaling=scale-down&page-id=0%3A1&starting-point-node-id=7%3A18&content-scaling=fixed" target="_blank" title="Ver prototipo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="/Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" class="btn" download="Laura Isabella Moreno Herrera_Grupo 27_Etapa 4.pdf" target="_blank" title="Descargar PDF"><i class="fa-regular fa-file-pdf"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-box">
+                <img src="/img/Mizuneko Catsumi Store. Web Page.png" alt="Mizuneko Store">
+                <div class="portfolio-layer">
+                    <h4>Mizuneko Store</h4>
+                    <p>Tienda virtual con temática de gatos, ofreciendo productos inspirados en la cultura felina.</p>
+                    <div class="portfolio-links">
+                        <a href="https://mizunekocat.github.io/Mizuneko-Store/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-box">
+                <img src="/img/Artistation. Web Page.png" alt="Artistation">
+                <div class="portfolio-layer">
+                    <h4>Artistation</h4>
+                    <p>Plataforma web para artistas principiantes con tutoriales de dibujo claros y prácticos.</p>
+                    <div class="portfolio-links">
+                        <a href="https://natacionconisa.wixsite.com/artistation" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-box">
+                <img src="/img/Historia de Colombia. Web page.png" alt="Historia de Colombia">
+                <div class="portfolio-layer">
+                    <h4>Historia de Colombia</h4>
+                    <p>Aplicación web educativa para 5° de primaria con enseñanza interactiva de historia colombiana.</p>
+                    <div class="portfolio-links">
+                        <a href="https://isabella-mh.github.io/Pagina-Web-Educativa.-Historia-de-Colombia-5to-Primaria.-Isabella-Moreno.github.io/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-box">
+                <img src="/img/Amigo secreto. Web page.png" alt="Amigo Secreto">
+                <div class="portfolio-layer">
+                    <h4>Amigo Secreto</h4>
+                    <p>Aplicación web interactiva para realizar sorteos de amigo secreto de manera automatizada.</p>
+                    <div class="portfolio-links">
+                        <a href="https://isabella-mh.github.io/Challenge-Amigo-Secreto-Isabella-Moreno-JS.github.io/" target="_blank" title="Ver proyecto"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--footer design-->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Sección sobre Isabella -->
+            <div class="footer-section">
+                <h3>Sobre Isabella Moreno</h3>
+                <p>Soy una profesional creativa multidisciplinaria apasionada por crear experiencias digitales innovadoras. Especializada en desarrollo web, diseño de personajes, animación digital y producción audiovisual.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/isaingmedia" target="_blank" title="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.youtube.com/@isatale_07" target="_blank" title="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank" title="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" title="Pixilart" data-tooltip="Pixilart">
+                        <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="/index.html#home">Inicio</a></li>
+                    <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                    <li><a href="/index.html#experience">Mi Experiencia</a></li>
+                    <li><a href="/index.html#services">Mis Experiencias</a></li>
+                    <li><a href="/index.html#portfolio">Proyectos</a></li>
+                    <li><a href="/index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Servicios -->
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="/diseño-de-personajes.html">Diseño de Personajes</a></li>
+                    <li><a href="/desarrollo-web.html">Desarrollo Web</a></li>
+                    <li><a href="/animacion-digital.html">Animación Digital</a></li>
+                    <li><a href="/index.html#portfolio">Últimos Proyectos</a></li>
+                </ul>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:isaingmedia@gmail.com">isaingmedia@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+573024328179">3024328179</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabella Moreno. Todos los derechos reservados. | Desarrollado con pasión y creatividad</p>
+            <div class="footer-iconTop">
+                <a href="#top" title="Volver al inicio"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!--JavaScript-->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

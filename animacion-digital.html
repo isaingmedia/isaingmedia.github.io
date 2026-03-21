@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación Digital | Isabella Moreno</title>
+
+    <!--Iconos de menu-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <!--Asignar CSS-->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+    <!--Diseño del header-->
+    <header class="header">
+        <a href="/" class="logo">Portafolio</a>
+
+        <span class="material-symbols-outlined" id="menu-icon"><i class="fa-solid fa-bars"></i></span>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="/#home">Inicio</a></li>
+                <li><a href="/sobre-mi.html">Sobre mi</a></li>
+                <li><a href="/index.html#experience">Experiencias</a></li>
+                
+                <!-- Submenu para Proyectos -->
+                <li class="navbar-dropdown">
+                    <a href="/index.html#services" class="dropdown-toggle">Proyectos <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/index.html#services" class="dropdown-item">Mis Proyectos</a></li>
+                        <li><a href="/diseño-de-personajes.html" class="dropdown-item">Diseño de Personajes</a></li>
+                        <li><a href="/desarrollo-web.html" class="dropdown-item">Desarrollo Web</a></li>
+                        <li><a href="/animacion-digital.html" class="dropdown-item">Animación Digital</a></li>
+                    </ul>
+                </li>
+
+                <!-- Buscador rápido con sugerencias para navegar por áreas del portafolio -->
+                <li class="navbar-search">
+                    <form class="search-form" id="portfolio-search-form" role="search" aria-label="Buscador de portafolio">
+                        <input
+                            type="search"
+                            id="portfolio-search-input"
+                            class="search-input"
+                            placeholder="Buscar proyecto o área..."
+                            list="portfolio-search-suggestions"
+                            autocomplete="on"
+                            aria-label="Buscar en el portafolio"
+                        >
+                        <datalist id="portfolio-search-suggestions"></datalist>
+                        <button type="submit" class="search-btn" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </li>
+                
+                <li><a href="/#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="film-hero" id="home">
+        <div class="film-hero-content">
+            <h1>Animación Digital</h1>
+            <h3>Cinta de ejercicios y prácticas animadas</h3>
+            <p>Esta página reúne ejercicios organizados por categorías para mostrar fundamentos y técnicas de animación. Cada clip está descrito según el nombre del archivo MP4 o GIF correspondiente.</p>
+            <a href="/index.html#services" class="btn">Volver a Mis Proyectos</a>
+        </div>
+    </section>
+
+    <!-- Categoría 1: 12 principios -->
+    <section class="film-category" id="principios-animacion">
+        <h2 class="heading">12 Principios de la <span>Animación</span></h2>
+
+        <div class="filmstrip-grid">
+            <article class="film-card" data-title="01. Estirar y encoger (Squash & Stretch)" data-description="Archivo: 01. Estirar y encoger.MP4 / GIF. Explora variaciones en el volumen y la forma para enfatizar la elasticidad, el peso y la flexibilidad de los objetos en movimiento.">
+                <div class="film-frame">
+                    <video src="/animations-videos/01. Estirar y encoger.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>01. Estirar y encoger (Squash & Stretch)</h4>
+                <p>Archivo: 01. Estirar y encoger.MP4 / GIF. Explora variaciones en el volumen y la forma para enfatizar la elasticidad, el peso y la flexibilidad de los objetos en movimiento.</p>
+            </article>
+
+            <article class="film-card" data-title="02. Anticipación (Anticipation)" data-description="Archivo: 02. Anticipación.MP4 / GIF. Introduce un movimiento previo que prepara al espectador para la acción principal, mejorando su comprensión y lectura visual.">
+                <div class="film-frame">
+                    <video src="/animations-videos/02. Anticipación.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>02. Anticipación (Anticipation)</h4>
+                <p>Archivo: 02. Anticipación.MP4 / GIF. Introduce un movimiento previo que prepara al espectador para la acción principal, mejorando su comprensión y lectura visual.</p>
+            </article>
+
+            <article class="film-card" data-title="03. Puesta en escena (Staging)" data-description="Archivo: 03. Puesta en escena.MP4 / GIF. Prioriza la composición, el enfoque visual y la claridad narrativa para dirigir la atención hacia la acción principal.">
+                <div class="film-frame">
+                    <video src="/animations-videos/03. Puesta en escena.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>03. Puesta en escena (Staging)</h4>
+                <p>Archivo: 03. Puesta en escena.MP4 / GIF. Prioriza la composición, el enfoque visual y la claridad narrativa para dirigir la atención hacia la acción principal.</p>
+            </article>
+
+            <article class="film-card" data-title="04. Animación directa y pose a pose (Straight Ahead & Pose to Pose)" data-description="Archivo: 04. Animación directa y pose a pose.MP4 / GIF. Compara dos enfoques de animación: el flujo espontáneo cuadro a cuadro y la planificación mediante poses clave.">
+                <div class="film-frame">
+                    <video src="/animations-videos/04. 2.0 Animación directa y pose a pose.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>04. Animación directa y pose a pose (Straight Ahead & Pose to Pose)</h4>
+                <p>Archivo: 04. Animación directa y pose a pose.MP4 / GIF. Compara dos enfoques de animación: el flujo espontáneo cuadro a cuadro y la planificación mediante poses clave.</p>
+            </article>
+
+            <article class="film-card" data-title="05. Acción complementaria y superpuesta (Follow Through & Overlapping Action)" data-description="Archivo: 05. Acción complementaria y superpuesta.MP4 / GIF. Incorpora movimientos secundarios que continúan o se desfasan respecto a la acción principal, aportando naturalidad y fluidez.">
+                <div class="film-frame">
+                    <video src="/animations-videos/05. Acción complementaria y acción superpuesta.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>05. Acción complementaria y superpuesta (Follow Through & Overlapping Action)</h4>
+                <p>Archivo: 05. Acción complementaria y superpuesta.MP4 / GIF. Incorpora movimientos secundarios que continúan o se desfasan respecto a la acción principal, aportando naturalidad y fluidez.</p>
+            </article>
+
+            <article class="film-card" data-title="06. Aceleración y desaceleración (Slow In & Slow Out)" data-description="Archivo: 06. Aceleración y desaceleración.MP4 / GIF. Controla la velocidad de entrada y salida en los movimientos para evitar rigidez y lograr transiciones más orgánicas.">
+                <div class="film-frame">
+                    <video src="/animations-videos/06. Aceleración y desaceleración.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>06. Aceleración y desaceleración (Slow In & Slow Out)</h4>
+                <p>Archivo: 06. Aceleración y desaceleración.MP4 / GIF. Controla la velocidad de entrada y salida en los movimientos para evitar rigidez y lograr transiciones más orgánicas.</p>
+            </article>
+
+            <article class="film-card" data-title="07. Arcos (Arcs)" data-description="Archivo: 07. Arcos.MP4 / GIF. Define trayectorias curvas que imitan el movimiento natural, generando animaciones más fluidas y realistas.">
+                <div class="film-frame">
+                    <video src="/animations-videos/07. Arcos.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>07. Arcos (Arcs)</h4>
+                <p>Archivo: 07. Arcos.MP4 / GIF. Define trayectorias curvas que imitan el movimiento natural, generando animaciones más fluidas y realistas.</p>
+            </article>
+
+            <article class="film-card" data-title="08. Acción secundaria (Secondary Action)" data-description="Archivo: 08. Acción secundaria.MP4 / GIF. Refuerza la acción principal mediante movimientos adicionales que enriquecen la expresividad sin distraer.">
+                <div class="film-frame">
+                    <video src="/animations-videos/08. Acción secundaria.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>08. Acción secundaria (Secondary Action)</h4>
+                <p>Archivo: 08. Acción secundaria.MP4 / GIF. Refuerza la acción principal mediante movimientos adicionales que enriquecen la expresividad sin distraer.</p>
+            </article>
+
+            <article class="film-card" data-title="09. Ritmo (Timing)" data-description="Archivo: 09. Ritmo (Timing).MP4 / GIF. Ajusta la duración, velocidad y pausas del movimiento para comunicar intención, emoción y peso.">
+                <div class="film-frame">
+                    <video src="/animations-videos/09. 2.0 Ritmo (Timming).MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>09. Ritmo (Timing)</h4>
+                <p>Archivo: 09. Ritmo (Timing).MP4 / GIF. Ajusta la duración, velocidad y pausas del movimiento para comunicar intención, emoción y peso.</p>
+            </article>
+
+            <article class="film-card" data-title="10. Exageración (Exaggeration)" data-description="Archivo: 10. Exageración.MP4 / GIF. Amplifica poses y movimientos para aumentar el impacto visual y la claridad expresiva.">
+                <div class="film-frame">
+                    <video src="/animations-videos/10. Exageración.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>10. Exageración (Exaggeration)</h4>
+                <p>Archivo: 10. Exageración.MP4 / GIF. Amplifica poses y movimientos para aumentar el impacto visual y la claridad expresiva.</p>
+            </article>
+
+            <article class="film-card" data-title="11. Dibujo sólido (Solid Drawing)" data-description="Archivo: 11. Dibujo sólido.MP4 / GIF. Mantiene consistencia en volumen, proporciones y perspectiva, asegurando solidez en cada cuadro.">
+                <div class="film-frame">
+                    <video src="/animations-videos/11. Dibujo sólido.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>11. Dibujo sólido (Solid Drawing)</h4>
+                <p>Archivo: 11. Dibujo sólido.MP4 / GIF. Mantiene consistencia en volumen, proporciones y perspectiva, asegurando solidez en cada cuadro.</p>
+            </article>
+
+            <article class="film-card" data-title="12. Atractivo (Appeal)" data-description="Archivo: 12. Atractivo.MP4 / GIF. Busca diseños claros, carismáticos y visualmente agradables que conecten con el espectador y hagan la animación memorable.">
+                <div class="film-frame">
+                    <video src="/animations-videos/12. Atractivo.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>12. Atractivo (Appeal)</h4>
+                <p>Archivo: 12. Atractivo.MP4 / GIF. Busca diseños claros, carismáticos y visualmente agradables que conecten con el espectador y hagan la animación memorable.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Categoría 2: rigging -->
+    <section class="film-category" id="rigging-personaje">
+        <h2 class="heading">Rigging de <span>Personaje</span></h2>
+        <div class="filmstrip-grid single-row">
+            <article class="film-card" data-title="Rigging de personaje" data-description="Archivo: Escena_Hareon_IsabellaMH.mp4. Ejercicio centrado en control de rig, jerarquías y prueba de deformaciones del personaje.">
+                <div class="film-frame">
+                    <video src="/animations-videos/Escena_Hareon_IsabellaMH.mp4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>Escena Hareon</h4>
+                <p>Archivo: Escena_Hareon_IsabellaMH.mp4. Ejercicio centrado en control de rig, jerarquías y prueba de deformaciones del personaje.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Categoría 3: ciclo de caminado -->
+    <section class="film-category" id="ciclo-caminado">
+        <h2 class="heading">Ciclo de <span>Caminado</span></h2>
+        <div class="filmstrip-grid single-row">
+            <article class="film-card" data-title="Ciclo de caminado" data-description="Archivo: Walk cycle Ethan Farrow.MP4. Estudio de locomoción con apoyo, balance, contacto y transferencia de peso en la marcha.">
+                <div class="film-frame">
+                    <video src="/animations-videos/Walk cycle Ethan Farrow.MP4" controls muted loop preload="metadata"></video>
+                </div>
+                <h4>Walk cycle Ethan Farrow</h4>
+                <p>Archivo: Walk cycle Ethan Farrow.MP4. Estudio de locomoción con apoyo, balance, contacto y transferencia de peso en la marcha.</p>
+            </article>
+        </div>
+    </section>
+
+    <div id="animation-modal" class="animation-modal" aria-hidden="true">
+        <div class="animation-modal-backdrop"></div>
+        <div class="animation-modal-content">
+            <button class="animation-modal-close" aria-label="Cerrar">&times;</button>
+
+            <button class="animation-modal-nav animation-modal-prev" aria-label="Video anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="animation-modal-media">
+                <video id="animation-modal-video" controls preload="metadata"></video>
+                <h4 id="animation-modal-title"></h4>
+                <p id="animation-modal-description"></p>
+            </div>
+
+            <button class="animation-modal-nav animation-modal-next" aria-label="Video siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!--footer design-->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Sección sobre Isabella -->
+            <div class="footer-section">
+                <h3>Sobre Isabella Moreno</h3>
+                <p>Soy una profesional creativa multidisciplinaria apasionada por crear experiencias digitales innovadoras. Especializada en desarrollo web, diseño de personajes, animación digital y producción audiovisual.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/isaingmedia" target="_blank" title="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.youtube.com/@isatale_07" target="_blank" title="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-9691301ba/" target="_blank" title="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" title="Pixilart" data-tooltip="Pixilart">
+                        <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="/index.html#home">Inicio</a></li>
+                    <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                    <li><a href="/index.html#experience">Mi Experiencia</a></li>
+                    <li><a href="/index.html#services">Mis Experiencias</a></li>
+                    <li><a href="/index.html#portfolio">Proyectos</a></li>
+                    <li><a href="/index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Servicios -->
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="/diseño-de-personajes.html">Diseño de Personajes</a></li>
+                    <li><a href="/desarrollo-web.html">Desarrollo Web</a></li>
+                    <li><a href="/animacion-digital.html">Animación Digital</a></li>
+                    <li><a href="/index.html#portfolio">Últimos Proyectos</a></li>
+                </ul>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:isaingmedia@gmail.com">isaingmedia@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+573024328179">3024328179</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabella Moreno. Todos los derechos reservados. | Desarrollado con pasión y creatividad</p>
+            <div class="footer-iconTop">
+                <a href="#top" title="Volver al inicio"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!--JavaScript-->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
