@@ -423,6 +423,14 @@ span {
     border-radius: 2rem;
 }
 
+.about-img img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 0.6rem solid var(--second-bg-color);
+    border-radius: 1.2rem;
+    box-shadow: 0 0 0 0.2rem var(--main-color), 0 1.5rem 3rem rgba(0, 0, 0, .35);
+}
+
 .heading {
     text-align: center;
     font-size: 4.5rem;
@@ -435,6 +443,25 @@ span {
 
 .about-content h3 {
     font-size: 2.6rem;
+}
+
+.about-profession-switcher {
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color .3s ease;
+}
+
+.about-profession-switcher:hover {
+    color: var(--main-color);
+}
+
+.about-profession-switcher:focus-visible {
+    outline: .2rem solid var(--main-color);
+    outline-offset: .4rem;
 }
 
 .about-content p {
@@ -484,6 +511,30 @@ span {
     font-size: 1.4rem;
     margin: 1rem 0 3rem;
 
+}
+
+.services-preview {
+    display: block;
+    width: min(100%, 24rem);
+    margin: 2rem auto 0;
+    overflow: hidden;
+    border: .2rem solid rgba(71, 197, 255, .55);
+    border-radius: 1rem;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.services-preview img,
+.services-preview video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.services-preview:hover,
+.services-preview:focus-visible {
+    transform: translateY(-.3rem);
+    box-shadow: 0 0 1.2rem rgba(71, 197, 255, .4);
 }
 
 .portfolio {

@@ -14,6 +14,17 @@ if (professionRotator) {
     }, 2500);
 }
 
+const aboutProfessionSwitcher = document.querySelector('#about-profession-switcher');
+if (aboutProfessionSwitcher) {
+    const professions = aboutProfessionSwitcher.getAttribute('data-professions').split('|');
+    let currentProfession = professions.indexOf(aboutProfessionSwitcher.textContent.trim());
+
+    aboutProfessionSwitcher.addEventListener('click', () => {
+        currentProfession = (currentProfession + 1) % professions.length;
+        aboutProfessionSwitcher.textContent = professions[currentProfession];
+    });
+}
+
 /*==================== toggle icon navbar ====================*/
 let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
