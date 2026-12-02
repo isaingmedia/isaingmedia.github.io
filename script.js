@@ -257,6 +257,7 @@ let currentImageIndex = 0;
 let galleryImages = [];
 const lightboxModal = document.getElementById('lightbox-modal');
 const lightboxImage = document.getElementById('lightbox-image');
+const lightboxImageViewport = document.querySelector('.lightbox-image-viewport');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxCounter = document.getElementById('lightbox-counter');
 const lightboxPrev = document.querySelector('.lightbox-prev');
@@ -269,12 +270,29 @@ const lightboxZoomReset = document.querySelector('.lightbox-zoom-reset');
 const lightboxZoomLevel = document.getElementById('lightbox-zoom-level');
 let currentZoomStep = 0;
 const maxZoomStep = 8;
+let currentPanX = 0;
+let currentPanY = 0;
+let activeLightboxPan = null;
+let suppressNextImageClick = false;
+
+const getLightboxPanLimits = () => {
+    if (!lightboxImage || !lightboxImageViewport) return { x: 0, y: 0 };
+
+    const zoom = 1 + currentZoomStep * 0.25;
+    return {
+        x: Math.max(0, (lightboxImage.offsetWidth * zoom - lightboxImageViewport.clientWidth) / 2),
+        y: Math.max(0, (lightboxImage.offsetHeight * zoom - lightboxImageViewport.clientHeight) / 2)
+    };
+};
 
 const updateLightboxZoom = () => {
     const zoom = 1 + currentZoomStep * 0.25;
 
     if (lightboxImage) {
-        lightboxImage.style.transform = `scale(${zoom})`;
+        const panLimits = getLightboxPanLimits();
+        currentPanX = Math.max(-panLimits.x, Math.min(panLimits.x, currentPanX));
+        currentPanY = Math.max(-panLimits.y, Math.min(panLimits.y, currentPanY));
+        lightboxImage.style.transform = `translate(${currentPanX}px, ${currentPanY}px) scale(${zoom})`;
         lightboxImage.classList.toggle('is-zoomed', currentZoomStep > 0);
     }
 
@@ -290,6 +308,45 @@ const updateLightboxZoom = () => {
 const changeLightboxZoom = (step) => {
     currentZoomStep = Math.max(0, Math.min(maxZoomStep, currentZoomStep + step));
     updateLightboxZoom();
+};
+
+const startLightboxPan = (event) => {
+    if (currentZoomStep === 0 || (event.pointerType === 'mouse' && event.button !== 0)) return;
+
+    activeLightboxPan = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startPanX: currentPanX,
+        startPanY: currentPanY,
+        moved: false
+    };
+    lightboxImage.setPointerCapture(event.pointerId);
+    lightboxImage.classList.add('is-dragging');
+};
+
+const moveLightboxPan = (event) => {
+    if (!activeLightboxPan || event.pointerId !== activeLightboxPan.pointerId) return;
+
+    const deltaX = event.clientX - activeLightboxPan.startX;
+    const deltaY = event.clientY - activeLightboxPan.startY;
+    if (Math.abs(deltaX) > 3 || Math.abs(deltaY) > 3) activeLightboxPan.moved = true;
+    if (!activeLightboxPan.moved) return;
+
+    currentPanX = activeLightboxPan.startPanX + deltaX;
+    currentPanY = activeLightboxPan.startPanY + deltaY;
+    updateLightboxZoom();
+};
+
+const endLightboxPan = (event) => {
+    if (!activeLightboxPan || event.pointerId !== activeLightboxPan.pointerId) return;
+
+    suppressNextImageClick = event.type === 'pointerup' && activeLightboxPan.moved;
+    lightboxImage.classList.remove('is-dragging');
+    if (lightboxImage.hasPointerCapture(event.pointerId)) {
+        lightboxImage.releasePointerCapture(event.pointerId);
+    }
+    activeLightboxPan = null;
 };
 
 // Obtener todas las imágenes de la galería
@@ -322,6 +379,8 @@ const closeLightbox = () => {
     lightboxModal.classList.remove('active');
     document.body.style.overflow = 'auto'; // Restaurar scroll
     currentZoomStep = 0;
+    currentPanX = 0;
+    currentPanY = 0;
     updateLightboxZoom();
 };
 
@@ -334,6 +393,8 @@ const updateLightboxImage = () => {
     lightboxTitle.textContent = image.alt;
     lightboxCounter.textContent = `${currentImageIndex + 1} de ${galleryImages.length}`;
     currentZoomStep = 0;
+    currentPanX = 0;
+    currentPanY = 0;
     updateLightboxZoom();
 };
 
@@ -367,18 +428,22 @@ if (lightboxZoomIn && lightboxZoomOut && lightboxZoomReset) {
 }
 
 if (lightboxImage) {
-    lightboxImage.addEventListener('click', (event) => {
+    lightboxImage.addEventListener('pointerdown', startLightboxPan);
+    lightboxImage.addEventListener('pointermove', moveLightboxPan);
+    lightboxImage.addEventListener('pointerup', endLightboxPan);
+    lightboxImage.addEventListener('pointercancel', endLightboxPan);
+    lightboxImage.addEventListener('click', () => {
+        if (suppressNextImageClick) {
+            suppressNextImageClick = false;
+            return;
+        }
+
         if (currentZoomStep === 0) {
-            const bounds = lightboxImage.getBoundingClientRect();
-            if (bounds.width && bounds.height) {
-                const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-                const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-                lightboxImage.style.transformOrigin = `${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`;
-            }
             currentZoomStep = 4;
         } else {
             currentZoomStep = 0;
-            lightboxImage.style.transformOrigin = 'center';
+            currentPanX = 0;
+            currentPanY = 0;
         }
         updateLightboxZoom();
     });
