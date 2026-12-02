@@ -263,6 +263,34 @@ const lightboxPrev = document.querySelector('.lightbox-prev');
 const lightboxNext = document.querySelector('.lightbox-next');
 const lightboxClose = document.querySelector('.lightbox-close');
 const lightboxBackground = document.querySelector('.lightbox-background');
+const lightboxZoomIn = document.querySelector('.lightbox-zoom-in');
+const lightboxZoomOut = document.querySelector('.lightbox-zoom-out');
+const lightboxZoomReset = document.querySelector('.lightbox-zoom-reset');
+const lightboxZoomLevel = document.getElementById('lightbox-zoom-level');
+let currentZoomStep = 0;
+const maxZoomStep = 8;
+
+const updateLightboxZoom = () => {
+    const zoom = 1 + currentZoomStep * 0.25;
+
+    if (lightboxImage) {
+        lightboxImage.style.transform = `scale(${zoom})`;
+        lightboxImage.classList.toggle('is-zoomed', currentZoomStep > 0);
+    }
+
+    if (lightboxZoomLevel) {
+        lightboxZoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    if (lightboxZoomOut) lightboxZoomOut.disabled = currentZoomStep === 0;
+    if (lightboxZoomIn) lightboxZoomIn.disabled = currentZoomStep === maxZoomStep;
+    if (lightboxZoomReset) lightboxZoomReset.disabled = currentZoomStep === 0;
+};
+
+const changeLightboxZoom = (step) => {
+    currentZoomStep = Math.max(0, Math.min(maxZoomStep, currentZoomStep + step));
+    updateLightboxZoom();
+};
 
 // Obtener todas las imágenes de la galería
 const initLightbox = () => {
@@ -293,6 +321,8 @@ const openLightbox = (index) => {
 const closeLightbox = () => {
     lightboxModal.classList.remove('active');
     document.body.style.overflow = 'auto'; // Restaurar scroll
+    currentZoomStep = 0;
+    updateLightboxZoom();
 };
 
 // Actualizar la imagen y el texto del lightbox
@@ -300,8 +330,11 @@ const updateLightboxImage = () => {
     const image = galleryImages[currentImageIndex];
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
+    lightboxImage.style.transformOrigin = 'center';
     lightboxTitle.textContent = image.alt;
     lightboxCounter.textContent = `${currentImageIndex + 1} de ${galleryImages.length}`;
+    currentZoomStep = 0;
+    updateLightboxZoom();
 };
 
 // Mostrar imagen anterior
@@ -324,6 +357,38 @@ if (lightboxPrev && lightboxNext && lightboxClose && lightboxBackground) {
     lightboxBackground.addEventListener('click', closeLightbox);
 }
 
+if (lightboxZoomIn && lightboxZoomOut && lightboxZoomReset) {
+    lightboxZoomIn.addEventListener('click', () => changeLightboxZoom(1));
+    lightboxZoomOut.addEventListener('click', () => changeLightboxZoom(-1));
+    lightboxZoomReset.addEventListener('click', () => {
+        currentZoomStep = 0;
+        updateLightboxZoom();
+    });
+}
+
+if (lightboxImage) {
+    lightboxImage.addEventListener('click', (event) => {
+        if (currentZoomStep === 0) {
+            const bounds = lightboxImage.getBoundingClientRect();
+            if (bounds.width && bounds.height) {
+                const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+                const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+                lightboxImage.style.transformOrigin = `${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`;
+            }
+            currentZoomStep = 4;
+        } else {
+            currentZoomStep = 0;
+            lightboxImage.style.transformOrigin = 'center';
+        }
+        updateLightboxZoom();
+    });
+
+    lightboxImage.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        changeLightboxZoom(event.deltaY < 0 ? 1 : -1);
+    }, { passive: false });
+}
+
 // Navegación con el teclado
 document.addEventListener('keydown', (e) => {
     if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
@@ -331,6 +396,12 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') showPrevImage();
     if (e.key === 'ArrowRight') showNextImage();
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === '+' || e.key === '=') changeLightboxZoom(1);
+    if (e.key === '-' || e.key === '_') changeLightboxZoom(-1);
+    if (e.key === '0') {
+        currentZoomStep = 0;
+        updateLightboxZoom();
+    }
 });
 
 // Inicializar lightbox cuando el DOM esté listo
@@ -342,8 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Alterna la imagen de Neomichi al hacer clic en la sección de contacto.
     const neomichiToggle = document.getElementById('neomichi-toggle');
     if (neomichiToggle) {
-        const srcOne = neomichiToggle.dataset.srcOne || '/img/Neomichi1.png';
-        const srcTwo = neomichiToggle.dataset.srcTwo || '/img/Neomichi2.png';
+        const srcOne = neomichiToggle.dataset.srcOne || '/img/personajes/neomichi/Neomichi1.png';
+        const srcTwo = neomichiToggle.dataset.srcTwo || '/img/personajes/neomichi/Neomichi2.png';
         neomichiToggle.dataset.state = 'one';
 
         neomichiToggle.addEventListener('click', () => {

@@ -12,9 +12,9 @@
 }
 
 :root {
-    --bg-color: #1f242d;
-    --second-bg-color: #323946;
-    --text-color: #fff;
+    --bg-color: #070b14;
+    --second-bg-color: #101a2b;
+    --text-color: #f3f7ff;
     --main-color: #47c5ff;
 }
 
@@ -31,6 +31,7 @@ body {
 section {
     min-height: 100vh;
     padding: 8rem 9% 3rem;
+    border-bottom: 0.1rem solid rgba(71, 197, 255, 0.12);
 }
 
 .header {
@@ -40,6 +41,7 @@ section {
     width: 100%;
     padding: 2rem 9%;
     background: var(--bg-color);
+    border-bottom: 0.1rem solid rgba(71, 197, 255, 0.16);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -47,7 +49,7 @@ section {
 }
 
 .header.sticky {
-    border-bottom: .1rem solid rgba(0, 0, 0, .2);
+    border-bottom-color: rgba(71, 197, 255, 0.28);
 }
 
 .logo {
@@ -690,6 +692,18 @@ span {
     margin: 3.5rem 0 0.8rem;
 }
 
+.gallery-section h3 {
+    text-align: center;
+    font-size: 2.6rem;
+    color: var(--text-color);
+    margin: 4rem 0 1.6rem;
+}
+
+.gallery-container > h3 {
+    grid-column: 1 / -1;
+    margin: 1rem 0 0;
+}
+
 .gallery-subtitle {
     text-align: center;
     font-size: 1.7rem;
@@ -701,10 +715,11 @@ span {
 /* Grid responsivo - se adapta automáticamente al ancho de pantalla */
 .gallery-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 520px));
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    justify-content: center;
 }
 
 .gallery-container + h2 {
@@ -722,12 +737,29 @@ span {
     flex-direction: column;
 }
 
+.gallery-item::after {
+    content: "\f00e";
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border-radius: 50%;
+    background: rgba(5, 14, 30, 0.82);
+    color: #fff;
+    font: 900 1.8rem "Font Awesome 7 Free";
+    pointer-events: none;
+}
+
 /* Las imágenes rellenan los contenedores cuadrados manteniendo la proporción */
 .gallery-item img {
     width: 100%;
-    aspect-ratio: 1;
-    /* Mantiene la imagen cuadrada */
-    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #fff;
+    padding: 0.8rem;
     display: block;
     transition: transform 0.3s ease;
     border-radius: 1rem 1rem 0 0;
@@ -761,7 +793,7 @@ span {
 
 /* Habilita cursor de puntero en las imágenes de la galería */
 .gallery-image {
-    cursor: pointer;
+    cursor: zoom-in;
 }
 
 /* ========== ESTILOS DE LIGHTBOX MODAL ==========
@@ -824,6 +856,13 @@ span {
     object-fit: contain;
     border-radius: 0.5rem;
     animation: zoomIn 0.3s ease;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+    cursor: zoom-in;
+}
+
+.lightbox-image.is-zoomed {
+    cursor: zoom-out;
 }
 
 /* Animación de zoom para la imagen */
@@ -859,6 +898,52 @@ span {
 .lightbox-close:hover {
     color: var(--main-color);
     transform: scale(1.2);
+}
+
+.lightbox-zoom-controls {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 1002;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem;
+    color: var(--text-color);
+    background: rgba(0, 0, 0, 0.72);
+    border: 0.1rem solid rgba(71, 197, 255, 0.5);
+    border-radius: 3rem;
+}
+
+.lightbox-zoom-button {
+    display: grid;
+    place-items: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    color: var(--main-color);
+    background: rgba(71, 197, 255, 0.12);
+    border: 0.1rem solid var(--main-color);
+    border-radius: 50%;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-zoom-button:hover:not(:disabled) {
+    color: var(--second-bg-color);
+    background: var(--main-color);
+}
+
+.lightbox-zoom-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#lightbox-zoom-level {
+    min-width: 4.5rem;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    text-align: center;
 }
 
 /* Botones de navegación (anterior/siguiente) */
@@ -1748,9 +1833,9 @@ span {
 .skills-carousel {
     min-height: auto;
     padding: 4rem 9%;
-    background: var(--bg-color);
-    border-top: 0.1rem solid rgba(71, 197, 255, 0.3);
-    border-bottom: 0.1rem solid rgba(71, 197, 255, 0.3);
+    background: linear-gradient(135deg, #080b12, #101a2b 55%, #080b12);
+    border-top: 0.1rem solid rgba(71, 197, 255, 0.2);
+    border-bottom: 0.1rem solid rgba(71, 197, 255, 0.2);
     overflow: hidden;
 }
 
@@ -1765,6 +1850,8 @@ span {
     gap: 3rem;
     animation: scroll-skills 25s linear infinite;
     width: fit-content;
+    pointer-events: none;
+    user-select: none;
 }
 
 .skill-item {
@@ -1773,22 +1860,15 @@ span {
     justify-content: center;
     min-width: 15rem;
     height: 8rem;
-    background: rgba(71, 197, 255, 0.25);
-    border: 0.2rem solid rgba(71, 197, 255, 0.6);
+    background: linear-gradient(145deg, #0d111a, #111b2b);
+    border: 0.2rem solid rgba(71, 197, 255, 0.35);
     border-radius: 1rem;
     font-size: 2rem;
     color: var(--main-color);
     font-weight: 600;
     white-space: nowrap;
     padding: 0 2rem;
-    transition: all 0.3s ease;
-}
-
-.skill-item:hover {
-    background: rgba(71, 197, 255, 0.2);
-    border-color: var(--main-color);
-    box-shadow: 0 0 2rem rgba(71, 197, 255, 0.4);
-    transform: scale(1.05);
+    cursor: default;
 }
 
 .skill-item i {
