@@ -91,6 +91,10 @@ const searchRoutes = [
         target: '/sobre-mi.html'
     },
     {
+        keys: ['experiencia', 'experiencias', 'experience', 'trayectoria', 'certificados', 'certificaciones', 'cursos'],
+        target: '#experience'
+    },
+    {
         keys: ['portfolio', 'portafolio', 'proyectos', 'project', 'projects'],
         target: '#portfolio'
     },
@@ -101,67 +105,87 @@ const searchRoutes = [
             'personajes',
             'diseno',
             'dibujo',
-            'characterm',
             'character design',
             'character',
             'ilustracion',
             'illustration',
-            'concept art'
+            'concept art',
+            'personajes originales',
+            'ilustraciones digitales',
+            'disenos vectoriales'
         ],
         target: '/diseño-de-personajes.html'
     },
     {
-        keys: ['desarrollo web', 'web', 'frontend', 'front end', 'html', 'css', 'javascript', 'js'],
+        keys: ['desarrollo web', 'paginas responsivas', 'paginas web', 'web', 'frontend', 'front end', 'html', 'css', 'javascript', 'js'],
         target: '/desarrollo-web.html'
     },
     {
-        keys: ['animacion', 'animation', 'animacion digital', 'motion', '2d animation'],
+        keys: ['animacion', 'animation', 'animacion digital', 'animaciones 2d', 'motion', '2d animation'],
         target: '/animacion-digital.html'
     }
 ];
 
-// Términos frecuentes usados para poblar el autocompletado inicial.
+// Sugerencias temáticas: son consultas específicas y no repiten las opciones del menú principal.
 const commonSearchTerms = [
-    'portfolio',
-    'portafolio',
-    'proyectos',
-    'diseño de personajes',
-    'diseño',
-    'dibujo',
-    'character design',
-    'character',
-    'desarrollo web',
-    'web',
-    'frontend',
-    'html',
-    'css',
-    'javascript',
-    'animación',
-    'animation',
-    'animación digital'
+    { label: 'Personajes originales', query: 'personajes originales' },
+    { label: 'Ilustraciones digitales', query: 'ilustraciones digitales' },
+    { label: 'Páginas responsivas', query: 'páginas responsivas' },
+    { label: 'Animaciones 2D', query: 'animaciones 2D' },
+    { label: 'Últimos proyectos', query: 'proyectos' },
+    { label: 'Certificaciones', query: 'certificaciones' }
 ];
 
-// Carga en el datalist las sugerencias comunes y sus variantes.
-const loadSearchSuggestions = () => {
+let selectedSuggestion = -1;
+
+const navigateToQuery = (query) => {
+    const normalizedQuery = normalizeText(query);
+    const target = findSearchTarget(normalizedQuery);
+
+    if (!target) return false;
+
+    if (target.startsWith('#')) {
+        const section = document.querySelector(target);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            window.location.href = `/index.html${target}`;
+        }
+    } else {
+        window.location.href = target;
+    }
+
+    searchInput.value = '';
+    return true;
+};
+
+const showSearchSuggestions = (query = '') => {
     if (!searchSuggestions) return;
 
-    const routeTerms = searchRoutes.flatMap(route => route.keys);
-    const normalizedUniqueTerms = new Set();
-
-    [...commonSearchTerms, ...routeTerms].forEach(term => {
-        normalizedUniqueTerms.add(normalizeText(term));
-    });
+    const normalizedQuery = normalizeText(query);
+    const matches = commonSearchTerms
+        .filter(item => {
+            const searchable = normalizeText(`${item.label} ${item.query}`);
+            return !normalizedQuery || searchable.includes(normalizedQuery);
+        })
+        .slice(0, 6);
 
     searchSuggestions.innerHTML = '';
+    selectedSuggestion = -1;
 
-    Array.from(normalizedUniqueTerms)
-        .filter(term => term.length > 1)
-        .sort((a, b) => a.localeCompare(b, 'es'))
-        .forEach(term => {
-            const option = document.createElement('option');
-            option.value = term;
-            searchSuggestions.appendChild(option);
-        });
+    matches.forEach((item) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'search-suggestion';
+        button.textContent = item.label;
+        button.dataset.query = item.query;
+        button.addEventListener('mousedown', (event) => event.preventDefault());
+        button.addEventListener('click', () => navigateToQuery(item.query));
+        searchSuggestions.appendChild(button);
+    });
+
+    searchSuggestions.classList.toggle('active', matches.length > 0);
+    searchInput.setAttribute('aria-expanded', matches.length > 0 ? 'true' : 'false');
 };
 
 // Busca la mejor coincidencia entre el texto ingresado y las rutas configuradas.
@@ -177,7 +201,42 @@ const findSearchTarget = (query) => {
 };
 
 if (searchForm && searchInput) {
-    loadSearchSuggestions();
+    showSearchSuggestions();
+
+    searchInput.addEventListener('focus', () => showSearchSuggestions(searchInput.value));
+    searchInput.addEventListener('input', () => showSearchSuggestions(searchInput.value));
+
+    searchInput.addEventListener('keydown', (event) => {
+        const suggestionButtons = Array.from(searchSuggestions.querySelectorAll('.search-suggestion'));
+        if (!suggestionButtons.length) return;
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            selectedSuggestion = (selectedSuggestion + direction + suggestionButtons.length) % suggestionButtons.length;
+            suggestionButtons.forEach((button, index) => {
+                button.classList.toggle('selected', index === selectedSuggestion);
+            });
+            suggestionButtons[selectedSuggestion].scrollIntoView({ block: 'nearest' });
+        }
+
+        if (event.key === 'Enter' && selectedSuggestion >= 0) {
+            event.preventDefault();
+            navigateToQuery(suggestionButtons[selectedSuggestion].dataset.query);
+        }
+
+        if (event.key === 'Escape') {
+            searchSuggestions.classList.remove('active');
+            searchInput.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.navbar-search')) {
+            searchSuggestions.classList.remove('active');
+            searchInput.setAttribute('aria-expanded', 'false');
+        }
+    });
 
     // Al enviar la búsqueda, redirige a la sección interna o a la página temática.
     searchForm.addEventListener('submit', (e) => {
@@ -186,25 +245,9 @@ if (searchForm && searchInput) {
         const query = normalizeText(searchInput.value);
         if (!query) return;
 
-        const target = findSearchTarget(query);
-
-        if (!target) {
-            alert('No encontré resultados para esa búsqueda. Prueba con: portfolio, diseño, dibujo, desarrollo web o animación.');
-            return;
+        if (!navigateToQuery(query)) {
+            alert('No encontré resultados para esa búsqueda. Prueba con personajes, ilustración, páginas web, animación o proyectos.');
         }
-
-        if (target.startsWith('#')) {
-            const section = document.querySelector(target);
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                window.location.hash = target;
-            }
-        } else {
-            window.location.href = target;
-        }
-
-        searchInput.value = '';
     });
 }
 

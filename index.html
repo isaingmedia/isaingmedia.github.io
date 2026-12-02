@@ -47,12 +47,12 @@
                             id="portfolio-search-input"
                             class="search-input"
                             placeholder="Buscar proyecto o área..."
-                            list="portfolio-search-suggestions"
                             autocomplete="on"
                             aria-label="Buscar en el portafolio"
+                            aria-controls="portfolio-search-suggestions"
+                            aria-expanded="false"
                         >
-                        <!-- Lista nativa de autocompletado generada desde JavaScript -->
-                        <datalist id="portfolio-search-suggestions"></datalist>
+                        <div id="portfolio-search-suggestions" class="search-suggestions" role="listbox"></div>
                         <button type="submit" class="search-btn" aria-label="Buscar">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>

@@ -88,6 +88,7 @@ section {
 
 /* Estilos del buscador integrado en la barra de navegación */
 .search-form {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -95,6 +96,42 @@ section {
     border: 0.1rem solid rgba(71, 197, 255, 0.35);
     border-radius: 999px;
     padding: 0.5rem 0.6rem 0.5rem 1.2rem;
+}
+
+.search-suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.8rem);
+    left: 0;
+    width: 100%;
+    min-width: 23rem;
+    padding: 0.6rem;
+    border: 0.1rem solid rgba(71, 197, 255, 0.35);
+    border-radius: 1.2rem;
+    background: var(--second-bg-color);
+    box-shadow: 0 1.2rem 2.4rem rgba(0, 0, 0, 0.35);
+    z-index: 1100;
+}
+
+.search-suggestions.active {
+    display: grid;
+}
+
+.search-suggestion {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border-radius: 0.8rem;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.35rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.search-suggestion:hover,
+.search-suggestion.selected {
+    background: rgba(71, 197, 255, 0.16);
+    color: var(--main-color);
 }
 
 .search-input {
