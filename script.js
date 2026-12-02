@@ -406,6 +406,13 @@ const initLightbox = () => {
         img.addEventListener('click', () => {
             openLightbox(index);
         });
+
+        img.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openLightbox(index);
+            }
+        });
     });
 };
 

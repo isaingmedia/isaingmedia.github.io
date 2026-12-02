@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Web Responsive de mi Portafolio Personal | Isabella Moreno</title>
+    <title>Portafolio Web. Animación Digital y Diseño Gráfico | Laura Isabella Moreno Herrera</title>
 
     <!--Iconos de menu-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
@@ -82,7 +82,7 @@
                     <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
                 </a>
             </div>
-            <a href="CV Isabella.2026.pdf" class="btn" download="CV. Isabella. 2026.pdf">Descargar CV</a>
+            <a href="CV. Isabella. 2026.pdf" class="btn" download="CV. Isabella. 2026.pdf">Descargar CV</a>
         </div>
 
         <div class="home-img">
@@ -228,7 +228,7 @@
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/Certificado Entrenamiento Avanzado para digital innovators. Laura Isabella Moreno Herrera.png" alt="Certificado Desarrollo Web Responsivo">
+                    <img src="/img/Certificado Entrenamiento Avanzado para digital innovators. Laura Isabella Moreno Herrera.png" alt="Certificado del Entrenamiento Avanzado para Digital Innovators" class="gallery-image" tabindex="0" role="button" aria-label="Ampliar certificado del Entrenamiento Avanzado para Digital Innovators">
                 </div>
             </div>
 
@@ -245,7 +245,7 @@
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/Certificado de Aprobación. Ilustración de Personajes en Medios Digitales.jpg" alt="Certificado JavaScript Avanzado">
+                    <img src="/img/Certificado de Aprobación. Ilustración de Personajes en Medios Digitales.jpg" alt="Certificado de Ilustración de Personajes en Medios Digitales" class="gallery-image" tabindex="0" role="button" aria-label="Ampliar certificado de Ilustración de Personajes en Medios Digitales">
                 </div>
             </div>
 
@@ -262,7 +262,7 @@
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/Certificado de Aprobación. Introducción a la Escritura Audiovisual.jpg" alt="Certificado Diseño UX/UI">
+                    <img src="/img/Certificado de Aprobación. Introducción a la Escritura Audiovisual.jpg" alt="Certificado de Introducción a la Escritura Audiovisual" class="gallery-image" tabindex="0" role="button" aria-label="Ampliar certificado de Introducción a la Escritura Audiovisual">
                 </div>
             </div>
 
@@ -279,7 +279,7 @@
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/Certificado de Aprobación. Manejo de Adobe Illustrato.jpg" alt="Certificado Backend Node.js">
+                    <img src="/img/Certificado de Aprobación. Manejo de Adobe Illustrato.jpg" alt="Certificado de Manejo de Adobe Illustrator" class="gallery-image" tabindex="0" role="button" aria-label="Ampliar certificado de Manejo de Adobe Illustrator">
                 </div>
             </div>
 
@@ -296,7 +296,7 @@
                     </div>
                 </div>
                 <div class="timeline-image">
-                    <img src="/img/Coursera Certificado. Marketing Estratégico. Claves para competir con éxito. Laura Isabella Moreno Herrera.jpg" alt="Certificado Ingeniería Multimedia">
+                    <img src="/img/Coursera Certificado. Marketing Estratégico. Claves para competir con éxito. Laura Isabella Moreno Herrera.jpg" alt="Certificado de Marketing Estratégico: Claves para Competir con Éxito" class="gallery-image" tabindex="0" role="button" aria-label="Ampliar certificado de Marketing Estratégico">
                 </div>
             </div>
         </div>
@@ -320,8 +320,8 @@
                             class="span">portafolio</a></span>
                 </p>
                 <a href="/diseño-de-personajes.html" class="btn">Leer más</a>
-                <a href="/diseño-de-personajes.html#personajes-digitales" class="services-preview" aria-label="Ver los diseños de personajes">
-                    <img src="/img/personajes/ecos-del-desierto/Vendaval, Mystara, Duskryn y Éter. Laura Isabella Moreno Herrera.PNG" alt="Diseños de Vendaval, Mystara, Duskryn y Éter" loading="lazy">
+                <a href="/diseño-de-personajes.html#leafey" class="services-preview" aria-label="Ver la hoja de personaje de Leafey">
+                    <img src="/img/personajes/leafey/Leafey Character Hare Design. Isabella Moreno.PNG" alt="Hoja de personaje de Leafey, con expresiones y vistas" loading="lazy">
                 </a>
             </div>
 
@@ -482,6 +482,38 @@
             title="Haz click para cambiar imagen"
         >
     </section>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <div class="lightbox-background"></div>
+        <div class="lightbox-container">
+            <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+            <div class="lightbox-image-viewport">
+                <img id="lightbox-image" src="" alt="" class="lightbox-image" draggable="false">
+            </div>
+            <div class="lightbox-zoom-controls" role="group" aria-label="Controles de zoom">
+                <button class="lightbox-zoom-button lightbox-zoom-out" type="button" aria-label="Alejar imagen" title="Alejar imagen">
+                    <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+                </button>
+                <span id="lightbox-zoom-level" aria-live="polite">100%</span>
+                <button class="lightbox-zoom-button lightbox-zoom-in" type="button" aria-label="Acercar imagen" title="Acercar imagen">
+                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                </button>
+                <button class="lightbox-zoom-button lightbox-zoom-reset" type="button" aria-label="Restablecer zoom" title="Restablecer zoom">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagen anterior">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="Imagen siguiente">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="lightbox-info">
+                <p id="lightbox-title" class="lightbox-title"></p>
+                <p id="lightbox-counter" class="lightbox-counter"></p>
+            </div>
+        </div>
+    </div>
 
     <!--footer design-->
     <footer class="footer">
