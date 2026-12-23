@@ -99,6 +99,10 @@ const searchRoutes = [
         target: '#portfolio'
     },
     {
+        keys: ['storyboard', 'el renacimiento de gaia', 'renacimiento de gaia'],
+        target: '/storyboard.html'
+    },
+    {
         keys: [
             'diseno de personajes',
             'diseno personajes',
@@ -117,22 +121,21 @@ const searchRoutes = [
         target: '/diseño-de-personajes.html'
     },
     {
-        keys: ['desarrollo web', 'paginas responsivas', 'paginas web', 'web', 'frontend', 'front end', 'html', 'css', 'javascript', 'js'],
-        target: '/desarrollo-web.html'
-    },
-    {
         keys: ['animacion', 'animation', 'animacion digital', 'animaciones 2d', 'motion', '2d animation'],
         target: '/animacion-digital.html'
     }
 ];
 
-// Sugerencias temáticas: son consultas específicas y no repiten las opciones del menú principal.
+// Las sugerencias reflejan las secciones y categorías visibles del portafolio.
 const commonSearchTerms = [
-    { label: 'Personajes originales', query: 'personajes originales' },
-    { label: 'Ilustraciones digitales', query: 'ilustraciones digitales' },
-    { label: 'Páginas responsivas', query: 'páginas responsivas' },
+    {
+        label: 'Diseño de Personajes',
+        query: 'diseño de personajes',
+        keywords: ['ilustración', 'ilustraciones digitales', 'dibujo']
+    },
+    { label: 'Storyboard', query: 'storyboard' },
     { label: 'Animaciones 2D', query: 'animaciones 2D' },
-    { label: 'Últimos proyectos', query: 'proyectos' },
+    { label: 'Proyectos', query: 'proyectos' },
     { label: 'Certificaciones', query: 'certificaciones' }
 ];
 
@@ -165,7 +168,7 @@ const showSearchSuggestions = (query = '') => {
     const normalizedQuery = normalizeText(query);
     const matches = commonSearchTerms
         .filter(item => {
-            const searchable = normalizeText(`${item.label} ${item.query}`);
+            const searchable = normalizeText(`${item.label} ${item.query} ${(item.keywords || []).join(' ')}`);
             return !normalizedQuery || searchable.includes(normalizedQuery);
         })
         .slice(0, 6);
@@ -246,7 +249,7 @@ if (searchForm && searchInput) {
         if (!query) return;
 
         if (!navigateToQuery(query)) {
-            alert('No encontré resultados para esa búsqueda. Prueba con personajes, ilustración, páginas web, animación o proyectos.');
+            alert('No encontré resultados para esa búsqueda. Prueba con dibujo, ilustración, personajes, animación o proyectos.');
         }
     });
 }

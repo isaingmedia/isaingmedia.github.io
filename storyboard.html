@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storyboard | El Renacimiento de Gaia | Isabella Moreno</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header class="header" id="top">
+        <a href="/index.html" class="logo">Portafolio</a>
+
+        <span class="material-symbols-outlined" id="menu-icon"><i class="fa-solid fa-bars"></i></span>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="/index.html#home">Inicio</a></li>
+                <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                <li><a href="/index.html#experience">Experiencias</a></li>
+
+                <li class="navbar-dropdown">
+                    <a href="/index.html#services" class="dropdown-toggle">Proyectos <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/index.html#services" class="dropdown-item">Mis Proyectos</a></li>
+                        <li><a href="/diseño-de-personajes.html" class="dropdown-item">Diseño de Personajes</a></li>
+                        <li><a href="/storyboard.html" class="dropdown-item">Storyboard</a></li>
+                        <li><a href="/animacion-digital.html" class="dropdown-item">Animación Digital</a></li>
+                    </ul>
+                </li>
+
+                <li class="navbar-search">
+                    <form class="search-form" id="portfolio-search-form" role="search" aria-label="Buscador de portafolio">
+                        <input
+                            type="search"
+                            id="portfolio-search-input"
+                            class="search-input"
+                            placeholder="Buscar proyecto o área..."
+                            autocomplete="on"
+                            aria-label="Buscar en el portafolio"
+                            aria-controls="portfolio-search-suggestions"
+                            aria-expanded="false"
+                        >
+                        <div id="portfolio-search-suggestions" class="search-suggestions" role="listbox"></div>
+                        <button type="submit" class="search-btn" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </li>
+
+                <li><a href="/index.html#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="gallery-section">
+        <h1>Storyboard</h1>
+        <p class="gallery-subtitle">El Renacimiento de Gaia — secuencia visual de la historia de Daniel y Lucía</p>
+
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="/img/Storyboard/1. Storyboard Página 1. El renacimiento de Gaia. Laura Isabella Moreno Herre.PNG" alt="Primera página del storyboard: Daniel descubre un libro sobre la naturaleza en una ciudad devastada" class="gallery-image" loading="lazy">
+                <p class="gallery-description">La historia comienza en una ciudad devastada. Daniel, un niño curioso, encuentra un libro sobre la naturaleza que despierta su interés por el mundo que los rodea.</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Storyboard/2. Storyboard Página 2. El renacimiento de Gaia. Laura Isabella Moreno Herre.PNG" alt="Segunda página del storyboard: Daniel y Lucía preparan una expedición científica y salen de la ciudad" class="gallery-image" loading="lazy">
+                <p class="gallery-description">Daniel y Lucía preparan una expedición científica y se internan en un sendero donde la naturaleza comienza a recuperar el terreno.</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Storyboard/3. Storyboard Página 3. El renacimiento de Gaia. Laura Isabella Moreno Herre.PNG" alt="Tercera página del storyboard: Daniel y Lucía descubren un zorro simbiótico y un árbol gigante" class="gallery-image" loading="lazy">
+                <p class="gallery-description">En el bosque, los protagonistas encuentran un zorro simbiótico y descubren un árbol gigante que transforma el paisaje a su alrededor.</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="/img/Storyboard/4. Storyboard Página 4. El renacimiento de Gaia. Laura Isabella Moreno Herre.PNG" alt="Cuarta página del storyboard: el árbol reacciona al contacto de Daniel y los protagonistas regresan a su comunidad" class="gallery-image" loading="lazy">
+                <p class="gallery-description">El árbol reacciona al contacto de Daniel y las flores comienzan a abrirse. Después de acampar, Daniel y Lucía vuelven a su comunidad con muestras y notas de su expedición.</p>
+            </div>
+        </div>
+
+        <h2>Resultado del storyboard: Animatic</h2>
+        <p class="gallery-subtitle">La secuencia cobra vida en este animatic, con audio, diseño sonoro y efectos.</p>
+        <video class="storyboard-animatic" controls preload="metadata" poster="/img/Storyboard/1. Storyboard Página 1. El renacimiento de Gaia. Laura Isabella Moreno Herre.PNG" aria-label="Animatic de El Renacimiento de Gaia con audio y efectos sonoros">
+            <source src="/img/Storyboard/Animatic El Renacimiento de Gaia. Laura Isabella Moreno Herrera.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de video.
+        </video>
+    </section>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <div class="lightbox-background"></div>
+        <div class="lightbox-container">
+            <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+            <div class="lightbox-image-viewport">
+                <img id="lightbox-image" src="" alt="" class="lightbox-image" draggable="false">
+            </div>
+            <div class="lightbox-zoom-controls" role="group" aria-label="Controles de zoom">
+                <button class="lightbox-zoom-button lightbox-zoom-out" type="button" aria-label="Alejar imagen" title="Alejar imagen">
+                    <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+                </button>
+                <span id="lightbox-zoom-level" aria-live="polite">100%</span>
+                <button class="lightbox-zoom-button lightbox-zoom-in" type="button" aria-label="Acercar imagen" title="Acercar imagen">
+                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                </button>
+                <button class="lightbox-zoom-button lightbox-zoom-reset" type="button" aria-label="Restablecer zoom" title="Restablecer zoom">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Imagen anterior">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="Imagen siguiente">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="lightbox-info">
+                <p id="lightbox-title" class="lightbox-title"></p>
+                <p id="lightbox-counter" class="lightbox-counter"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre Isabella Moreno</h3>
+                <p>Soy una profesional creativa multidisciplinaria especializada en ilustración, diseño de personajes, animación digital y producción audiovisual.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/isaingmedia" target="_blank" title="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.youtube.com/@isatale_07" target="_blank" title="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/laura-isabella-moreno-herrera-86b254444/" target="_blank" title="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.pixilart.com/catsumi-pixel" target="_blank" title="Pixilart" data-tooltip="Pixilart">
+                        <img class="pixilart-icon" src="/img/Pixilart-mark-default.png" alt="Pixilart">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="/index.html#home">Inicio</a></li>
+                    <li><a href="/sobre-mi.html">Sobre mí</a></li>
+                    <li><a href="/index.html#experience">Mi Experiencia</a></li>
+                    <li><a href="/index.html#services">Mis Proyectos</a></li>
+                    <li><a href="/index.html#portfolio">Dibujo e Ilustración</a></li>
+                    <li><a href="/index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Proyectos</h3>
+                <ul>
+                    <li><a href="/diseño-de-personajes.html">Diseño de Personajes</a></li>
+                    <li><a href="/storyboard.html">Storyboard</a></li>
+                    <li><a href="/animacion-digital.html">Animación Digital</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:isaingmedia@gmail.com">isaingmedia@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:+573024328179">3024328179</a></li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabella Moreno. Todos los derechos reservados. | Desarrollado con pasión y creatividad</p>
+            <div class="footer-iconTop">
+                <a href="#top" title="Volver al inicio"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

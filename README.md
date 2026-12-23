@@ -1,11 +1,11 @@
 🌐 Portafolio – Ingeniería Multimedia
 📌 Descripción
 
-Este proyecto corresponde a mi portafolio web profesional, donde presento una selección de trabajos en diseño de personajes, desarrollo web y animación digital. El sitio integra creatividad, tecnología y experiencia de usuario en un entorno moderno e interactivo.
+Este proyecto corresponde a mi portafolio profesional, donde presento una selección de trabajos en dibujo, ilustración, diseño de personajes, storyboard, animatic y animación digital. El sitio integra creatividad y experiencia visual en un entorno moderno e interactivo.
 
 🎯 Objetivo
 
-Mostrar mis habilidades y proyectos en el área de Ingeniería Multimedia, evidenciando capacidades en diseño visual, desarrollo frontend y creación de contenido digital.
+Mostrar mis habilidades y proyectos en el área de Ingeniería Multimedia, evidenciando capacidades en dibujo, ilustración, diseño visual y creación de contenido digital.
 
 🚀 Características
 Diseño responsive adaptable a diferentes dispositivos
